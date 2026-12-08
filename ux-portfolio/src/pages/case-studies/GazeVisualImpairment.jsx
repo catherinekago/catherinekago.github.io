@@ -4,7 +4,6 @@ import "./../../style/style.scss";
 
 import CaseStudyDescription from "../../components/case-study-components/CaseStudyDescription";
 import GazeHero from "../../assets/images/GazeVisualImpairment/gaze_hero.png";
-import LoadingScreen from "../LoadingScreen";
 
 import durationIcon from "../../assets/icons/schedule.svg";
 import magnifierIcon from "../../assets/icons/magnifier.svg";
@@ -66,30 +65,15 @@ const GazeVisualImpairment = () => {
     return windowSize;
   }
 
-  window.onbeforeunload = function () {
-    setLoading(true);
-    window.scrollTo(0, 0);
-  };
-
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 1500);
-  }, []);
-
   const roleText = ["Researcher, Designer, Developer (solo)"];
   const toolsText = ["Condens, Miro, Unity"];
   const durationText = ["July 2023 - Dec 2023", "(6 mo. total)"];
 
   const title = "Gaze and Visual Impairment";
-  const overview =
-    "For my master's thesis, I had the opportunity to combine two areas of great interest to me: assistive technologies and design thinking. ";
   const challenge =
     "Visually impaired individuals face unique challenges in perceiving and expressing gaze, which becomes particularly daunting given the major role it plays as a subconscious channel of communication for sighted individuals. Gaze serves as a powerful nonverbal tool to convey information and make judgments about a person's emotions, attitude, and personality. The inaccessibility of gaze behavior can greatly influence the prospects of visually impaired candidates, underscoring the importance of fostering equal opportunities for all job applicants.";
   const solution =
-    "Within six months, I completed a whole cycle of the design thinking process, starting with user interviews to empathize with the target group, define the key user need, ideate potential solutions to address the need, create a working prototype in a VR environment and evaluate my proposals within a user study. As an outcome, I identified further directions, as well as initial guidelines for the design of visual gaze cues.";
+    "Within six months, I completed a full design thinking cycle: interviewing 8 visually impaired job candidates, ideating accessible visual gaze cues, building a VR interview prototype in Unity, and piloting three cue concepts with 4 participants. This work later informed a co-authored full paper published at ACM Augmented Humans (AHs) 2026, awarded Best Paper Honorable Mention.";
   const description = (
     <CaseStudyDescription
       roleText={roleText}
@@ -405,11 +389,9 @@ const GazeVisualImpairment = () => {
 
   return (
     <>
-      {loading ? <LoadingScreen /> : null}
-
       <ProjectHero
         image={GazeHero}
-        imageAlt="A visualization showing multiple mockups of the mobile version of the product."
+        imageAlt="Visual gaze cues designed for visually impaired candidates in VR job interviews."
       />
 
       {/* Hero */}
@@ -484,9 +466,9 @@ const GazeVisualImpairment = () => {
       /> */}
 
       <NextProject
-        project="It's AI match"
-        button="View Project"
-        link="/AI-match"
+        project="SurvEye"
+        button="View case study"
+        link="/surveye"
       />
     </>
   );

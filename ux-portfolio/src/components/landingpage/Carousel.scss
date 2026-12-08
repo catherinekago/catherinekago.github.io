@@ -1,87 +1,74 @@
 @import "../../style/style.scss";
-@import "react-alice-carousel/lib/scss/alice-carousel.scss";
 
 #carousel-container {
   padding-top: 80px !important;
   padding-bottom: 80px !important;
-  gap: 40px !important;
   height: fit-content;
-  // padding-left: 0px !important;
-  // padding-right: 0px !important;
   background-color: $greyBackground !important;
 
-  .alice-carousel {
+  .testimonials-wrapper {
+    gap: 40px !important;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
     width: 100%;
 
-    @include xl {
-      width: 1200px;
-      padding: 0px 0px;
+    @media (min-width: $screen-m-min) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .alice-carousel__dots-item {
-      background-color: $textMedium;
-
-      &.__active {
-        background-color: $primaryDark;
-      }
-    }
-
-    .alice-carousel__prev-btn {
-      padding-right: 16px;
-    }
-
-    .alice-carousel__next-btn {
-      padding-left: 16px;
-      text-align: left;
-    }
-
-    .alice-carousel__prev-btn-item,
-    .alice-carousel__next-btn-item {
-      color: $textMedium;
-      &:hover {
-        color: $primaryDark;
-      }
+    @media (min-width: $screen-l-min) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
     }
   }
 
-  .carousel-item-container {
-    background-color: $greyBackground;
+  .testimonial-card {
+    background-color: $white;
+    border-radius: 12px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding-top: 16px;
-    padding-bottom: 24px;
-    gap: 24px;
-    height: fit-content !important;
-    @include s {
-      gap: 32px;
-    }
+    gap: 16px;
+    min-width: 0;
+    box-sizing: border-box;
+    box-shadow: $boxShadow;
 
-    .carousel-item-person-container {
+    .testimonial-header {
       display: flex;
       flex-direction: row;
       align-items: center;
-      height: 50%;
-      padding: 0px;
-      gap: 16px;
-      width: 100%;
-      height: fit-content;
+      gap: 14px;
+    }
 
-      @include s {
-        gap: 24px;
+    .testimonial-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: #8c234b;
+      color: $white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .testimonial-person {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      h4 {
+        font-size: 20px !important;
       }
+    }
 
-      .carousel-item-person-info {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 0px;
-        gap: 4px;
-
-        a {
-          height: fit-content;
-        }
-      }
+    .testimonial-highlight {
+      font-weight: 600;
+      color: #8c234b;
     }
   }
 }

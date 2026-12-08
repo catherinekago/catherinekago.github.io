@@ -20,13 +20,8 @@ const PasswordModal = ({ closeModal, passwordChecker }) => {
   };
 
   const handleViewProjectClick = () => {
-    // Placeholder method for password validation
-
-    console.log("Click with password " + password);
-
     if (passwordChecker && passwordChecker(password)) {
-      console.log("YAY");
-      // Perform actions when password is valid, e.g., navigate to the project
+      return;
     } else {
       setError("Invalid password. Please try again.");
     }
@@ -99,7 +94,7 @@ const PasswordModal = ({ closeModal, passwordChecker }) => {
             >
               Contact me
             </a>{" "}
-            to request it 🙌"
+            to request it.
           </p>
         </div>
       </div>

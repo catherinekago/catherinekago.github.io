@@ -1,67 +1,224 @@
 @import "../style/style.scss";
 
-.section-block {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  width: 100%;
-  @include s {
-    gap: 80px;
-  }
-}
+.contact-banner {
+  padding-top: 40px !important;
+  padding-bottom: 40px !important;
 
-#contact-container {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 40px;
+  .contact-banner-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px !important;
 
-  @include xl {
-    padding: 0px 0px;
-    width: 1200px;
-  }
-}
-
-a {
-  @extend h3;
-
-  transition: 100ms ease-out 100ms;
-  text-decoration: none;
-
-  &.e-mail {
-    font-size: 20px;
-
-    @include s {
-      font-size: 28px;
+    @media (min-width: $screen-s-min) {
+      flex-direction: row;
+      align-items: center;
     }
   }
 
-  &:hover {
-    color: $primaryMain;
+  .contact-banner-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 
-  @include m {
-    font-size: 40px;
-  }
-}
+  a.contact-banner-email {
+    font-family: "Poppins" !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    line-height: 1.4;
+    color: $white !important;
+    text-decoration: none;
+    transition: color 150ms ease;
 
-.contact-icons-container {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 16px;
-
-  img {
-    height: 40px;
-    cursor: pointer;
-    transition: 100ms ease-out 100ms;
+    @media (min-width: $screen-s-min) {
+      font-size: 20px !important;
+    }
 
     &:hover {
-      opacity: 80%;
+      color: #e88aa9 !important;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      opacity: 1 !important;
     }
+  }
+
+  .contact-banner-meta {
+    font-family: "Poppins";
+    font-size: 14px !important;
+    line-height: 1.5;
+    color: $textLight !important;
+    margin: 0;
+  }
+
+  .contact-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  a.contact-banner-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: rgba($white, 0.08);
+    color: $white !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+
+    &:hover {
+      background-color: #8c234b;
+      color: $white !important;
+      opacity: 1 !important;
+    }
+  }
+}
+
+.contact-page {
+  padding-top: 72px !important;
+  padding-bottom: 96px !important;
+  min-height: calc(100vh - 80px);
+
+  .contact-page-wrapper {
+    max-width: 960px !important;
+    align-items: center !important;
+    gap: 40px !important;
+  }
+
+  .contact-page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 640px;
+    text-align: center;
+
+    h1,
+    p {
+      text-align: center;
+    }
+  }
+
+  .contact-cards-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    width: 100%;
+
+    @media (min-width: $screen-m-min) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  a.contact-card,
+  div.contact-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 12px !important;
+    border: none !important;
+    background-color: $white !important;
+    box-shadow: $boxShadow !important;
+    text-decoration: none;
+    text-align: left;
+    box-sizing: border-box;
+    min-width: 0;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $boxShadowHover !important;
+      background-color: $white !important;
+      opacity: 1 !important;
+
+      .contact-card-title {
+        color: #a82857 !important;
+      }
+    }
+  }
+
+  a.contact-card-main {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+    text-decoration: none;
+
+    &:hover {
+      opacity: 1 !important;
+    }
+  }
+
+  button.contact-copy-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    border: none !important;
+    background-color: $greyBackgroundLight !important;
+    color: #525860 !important;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, color 150ms ease;
+
+    &:hover {
+      background-color: $primaryMain !important;
+      color: $white !important;
+    }
+  }
+
+  .contact-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: #8c234b;
+    color: $white !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .contact-card-title {
+    font-family: "Poppins" !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.3;
+    color: $primaryMain !important;
+    transition: color 150ms ease;
+
+    span {
+      color: inherit !important;
+    }
+  }
+
+  .contact-card-sub {
+    font-family: "Poppins" !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.4;
+    color: #525860 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
   }
 }

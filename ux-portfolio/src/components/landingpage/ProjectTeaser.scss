@@ -32,6 +32,7 @@
 
     &:hover {
       box-shadow: $boxShadowHover;
+      transform: translateY(-4px);
     }
     img {
       height: 100%;
@@ -61,10 +62,12 @@
 
     &:hover {
       box-shadow: $boxShadowHover;
+      transform: translateY(-4px);
     }
     img {
       height: 100%;
       width: 100%;
+      object-fit: cover;
       max-width: none;
 
       @include m {
@@ -94,6 +97,10 @@
     @include xl {
       padding: 0px 0px;
       width: 1200px;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
     }
 
     .project-teaser-text-container {
@@ -142,5 +149,20 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 24px;
+  }
+}
+
+.lock-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background-color: $primaryMain;
+  color: $white !important;
+
+  svg {
+    color: $white;
+    display: block;
   }
 }

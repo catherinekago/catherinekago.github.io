@@ -4,7 +4,6 @@ import "./../../style/style.scss";
 
 import CaseStudyDescription from "../../components/case-study-components/CaseStudyDescription";
 import SurvEyeHero from "../../assets/images/surveye_hero.png";
-import LoadingScreen from "../LoadingScreen";
 
 import durationIcon from "../../assets/icons/schedule.svg";
 import surveyeTaskFlowHorizontal from "../../assets/images/surveye_task_flow_horizontal.svg";
@@ -74,26 +73,11 @@ const SurvEye = () => {
     return windowSize;
   }
 
-  window.onbeforeunload = function () {
-    setLoading(true);
-    window.scrollTo(0, 0);
-  };
-
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 1500);
-  }, []);
-
   const roleText = ["Researcher, Designer, Developer (solo)"];
   const toolsText = ["Miro, Figma, Firebase, JavaScript"];
   const durationText = ["June 2021 - Dec 2021", "(6 mo. total)"];
 
   const title = "SurvEye";
-  const overview =
-    "A genuine project of the heart, which happened to coincide my bachelor thesis for my studies in Human-Computer-Interaction. Exploring gaze-based questionnaire design to make questionnaires accessible to individuals with manual impairment.";
   const challenge =
     "Individuals with manual impairments encounter formidable challenges when it comes to tasks requiring manual precision, like filling out paper-based and digital questionnaires. This leads to a substantial underrepresentation of manually impaired individuals in research and negatively affects their independence in handling paperwork.";
   const solution =
@@ -220,7 +204,7 @@ const SurvEye = () => {
           class="main-content-container"
           src={surveyeTaskFlowHorizontal}
           alt={
-            "Task flow for SurvEye: manually impaired user participates in research, has to fill out a paper-based or digital prototype. If there is assistance available, user might provide biased answers. Without assistance the user fails to fill out the questionnaire. Either way, current questionnaire design lead sto an underrepresentation of manually impaired users in research."
+            "Task flow for SurvEye: manually impaired user participates in research, has to fill out a paper-based or digital prototype. If there is assistance available, user might provide biased answers. Without assistance the user fails to fill out the questionnaire. Either way, current questionnaire design leads to an underrepresentation of manually impaired users in research."
           }
         />
       }
@@ -531,11 +515,9 @@ const SurvEye = () => {
 
   return (
     <>
-      {loading ? <LoadingScreen /> : null}
-
       <ProjectHero
         image={SurvEyeHero}
-        imageAlt="A visualization showing multiple mockups of the mobile version of the product."
+        imageAlt="SurvEye gaze-based questionnaire interface prototype."
       />
 
       {/* Hero */}
@@ -605,9 +587,9 @@ const SurvEye = () => {
       />
 
       <NextProject
-        project="It's AI match"
-        button="View Project"
-        link="/AI-matching"
+        project="Accessible Eye Contact in VR Interviews"
+        button="View case study"
+        link="/gaze-visual-impairment"
       />
     </>
   );

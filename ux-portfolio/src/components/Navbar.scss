@@ -24,11 +24,27 @@
   &.dark {
     background-color: $primaryMain !important;
     #nav-home,
-    a {
+    #nav-home .nav-brand-name,
+    #nav-home:hover,
+    #nav-home:hover .nav-brand-name {
+      color: white !important;
+    }
+    .nav-item {
       color: white !important;
       &:hover {
-        color: $textLight !important;
+        color: #e88aa9 !important;
       }
+      &.active {
+        color: #e88aa9 !important;
+        font-weight: 600 !important;
+      }
+      &.active {
+        color: #e88aa9 !important;
+        font-weight: 600 !important;
+      }
+    }
+    #nav-home .nav-brand-role {
+      color: $textLight !important;
     }
   }
 
@@ -36,11 +52,23 @@
     background-color: white;
 
     #nav-home,
-    a {
+    #nav-home .nav-brand-name,
+    #nav-home:hover,
+    #nav-home:hover .nav-brand-name {
+      color: $primaryMain !important;
+    }
+    .nav-item {
       color: $primaryMain;
       &:hover {
-        color: $textMedium;
+        color: #a82857 !important;
       }
+      &.active {
+        color: #a82857 !important;
+        font-weight: 600 !important;
+      }
+    }
+    #nav-home .nav-brand-role {
+      color: $textDark !important;
     }
   }
 }
@@ -64,12 +92,47 @@ nav {
   }
 
   #nav-home {
-    /* Abril Fatface/H3 */
-    @extend %headline;
-    font-size: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     line-height: 45px;
     text-decoration: none;
     transition: 100ms ease-out 100ms;
+    white-space: nowrap;
+
+    .nav-brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: #8c234b;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-name {
+      font-family: "Abril Fatface";
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+
+      @media (min-width: $screen-l-min) {
+        font-size: 24px;
+      }
+    }
+
+    .nav-brand-role {
+      display: none;
+      font-family: "Poppins";
+      font-size: 14px;
+      font-weight: 400;
+
+      @include m {
+        display: inline;
+      }
+
+      @media (min-width: $screen-l-min) {
+        font-size: 16px;
+      }
+    }
   }
 
   #nav-items-container {
@@ -86,6 +149,7 @@ nav {
     .nav-item {
       @extend %text;
       font-size: 14px;
+      font-weight: 500 !important;
       line-height: 45px;
       transition: 100ms ease-out 100ms;
       text-decoration: none;

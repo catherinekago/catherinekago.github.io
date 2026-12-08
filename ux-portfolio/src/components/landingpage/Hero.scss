@@ -63,3 +63,16 @@
   width: 100%;
   text-align: left;
 }
+
+.hero-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+
+  button.jump-link {
+    &:hover {
+      transform: translateY(1px);
+    }
+  }
+}

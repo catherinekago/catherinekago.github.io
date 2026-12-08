@@ -9,7 +9,6 @@ import ItemGroup from "../../components/groups/ItemGroup";
 import ContentBlock from "../../components/case-study-components/ContentBlock";
 import CaseStudyContent from "../../components/case-study-components/CaseStudyContent";
 import NextProject from "../../components/case-study-components/NextProject";
-import LoadingScreen from "../LoadingScreen";
 
 import mvp_hero from "../../assets/images/MVP/mvp_hero.png";
 import mvp_discovery_personas from "../../assets/images/MVP/mvp_discovery_personas.svg";
@@ -53,19 +52,6 @@ const MVP = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  window.onbeforeunload = function () {
-    setLoading(true);
-    window.scrollTo(0, 0);
-  };
-
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 1500);
-  }, []);
-
   // Hook
   function useWindowSize() {
     // Initialize state with undefined width/height so server and client renders match
@@ -102,7 +88,7 @@ const MVP = () => {
   const challenge =
     "Companies strive to obtain crucial firsthand data from their partner organizations, which is essential for making well-informed strategic decisions. However, the partners oftentimes don't know where to begin, how to acquire the requested data, and have to navigate multiple platforms and formats through which data is requested.";
   const solution =
-    "We created a scalable platform that streamlines data sharing between partner organizations and multiple companies. It offers a simplified input process with guidance for accurate reporting and provides recommendations to improve data quality based on an analysis of the provided data..";
+    "We created a scalable, two-sided platform for major German and UK retailers and their global supply networks that streamlines data sharing between partner organizations and multiple companies. It offers a simplified input process with guidance for accurate reporting and provides recommendations to improve data quality based on an analysis of the provided data.";
   const description = (
     <CaseStudyDescription
       roleIcon={icon_role}
@@ -582,11 +568,10 @@ const MVP = () => {
 
   return (
     <>
-      {loading ? <LoadingScreen /> : null}
       {/* Hero */}
       <ProjectHero
         image={mvp_hero}
-        imageAlt="A visualization showing multiple mockups of the the product."
+        imageAlt="A visualization showing multiple mockups of the product."
       />
       <CaseStudyOverview
         title={title}
@@ -649,7 +634,7 @@ const MVP = () => {
 
       <NextProject
         project="ClimatePartner YOU"
-        button="View Project"
+        button="View case study"
         link="/cp-you"
       />
     </>

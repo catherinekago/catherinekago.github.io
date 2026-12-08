@@ -1,0 +1,253 @@
+@import "../../style/style.scss";
+
+#research-section {
+  scroll-margin-top: 64px;
+
+  .research-wrapper {
+    gap: 32px !important;
+  }
+
+  .research-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+
+    .research-agenda {
+      width: 100%;
+      color: $primaryMain;
+    }
+  }
+
+  .pub-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .pub-group-label {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .pub-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+
+    @media (min-width: $screen-m-min) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: $screen-l-min) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  .pub-card {
+    background-color: $white;
+    border-radius: 12px;
+    padding: 18px 20px 20px;
+    box-shadow: $boxShadow;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .pub-visual {
+    width: 100%;
+    height: 190px;
+    border-radius: 8px;
+    background-color: $greyBackgroundLight;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    &.pub-visual-cover {
+      padding: 0;
+      background-color: transparent;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  .pub-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pub-title {
+    font-family: "Poppins";
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    line-height: 145%;
+    color: $primaryMain;
+    margin: 0;
+  }
+
+  .pub-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "Poppins";
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.1px;
+    font-weight: 400;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: $greyBackground;
+    color: $primaryMain;
+    white-space: nowrap;
+
+    @include s {
+      font-size: 13px;
+      line-height: 1.2;
+    }
+  }
+
+  .pub-badge-award {
+    background-color: #8c234b;
+    color: $white;
+    font-weight: 500;
+
+    .award-icon {
+      flex-shrink: 0;
+      color: $white;
+    }
+  }
+
+  .pub-meta {
+    color: $textDark;
+  }
+
+  .pub-me {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    color: $primaryMain;
+    font-weight: 500;
+  }
+
+  .pub-takeaway {
+    color: $primaryMain;
+    width: 100%;
+    font-size: 14px !important;
+    margin-bottom: 10px;
+  }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    padding-top: 8px;
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .pub-paper-link {
+    margin-left: auto;
+  }
+
+  .pub-forthcoming {
+    color: $textDark;
+    font-style: italic;
+  }
+
+  .research-footer {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 8px;
+  }
+
+  .research-action-link {
+    font-family: "Poppins";
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $primaryMain !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  .under-review-note {
+    color: $textDark;
+    font-style: italic;
+    padding-top: 2px;
+  }
+
+  .community-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
+
+    @media (min-width: $screen-m-min) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: $screen-l-min) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .community-card {
+    background-color: $white;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: $boxShadow;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    box-sizing: border-box;
+
+    .community-label {
+      font-size: 11px !important;
+      color: $textDark !important;
+    }
+
+    .community-title {
+      font-family: "Poppins";
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 145%;
+      color: $primaryMain;
+      margin: 0;
+    }
+  }
+}

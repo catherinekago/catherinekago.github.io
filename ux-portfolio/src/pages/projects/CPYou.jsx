@@ -4,7 +4,6 @@ import "./../../style/style.scss";
 import "./../../components/case-study-components/CarouselProject.scss";
 
 import CPYouHero from "../../assets/images/CPYou/you_hero.svg";
-import LoadingScreen from "../LoadingScreen";
 import NextProject from "../../components/case-study-components/NextProject";
 import you_personas from "../../assets/images/CPYou/you_personas.png";
 import you_brand from "../../assets/images/CPYou/you_brand.png";
@@ -59,19 +58,6 @@ const CPYou = () => {
     }, []); // Empty array ensures that effect is only run on mount
     return windowSize;
   }
-
-  window.onbeforeunload = function () {
-    setLoading(true);
-    window.scrollTo(0, 0);
-  };
-
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 1500);
-  }, []);
 
   const roleText = ["Researcher, Designer (team of 2)"];
   const toolsText = ["Figma, Dovetail, Miro"];
@@ -339,8 +325,6 @@ const CPYou = () => {
 
   return (
     <>
-      {loading ? <LoadingScreen /> : null}
-
       {/* Hero */}
       <ProjectHero
         image={CPYouHero}
@@ -399,7 +383,7 @@ const CPYou = () => {
         ]}
       />
 
-      <NextProject project="SurvEye" button="View Case Study" link="/surveye" />
+      <NextProject project="SurvEye" button="View case study" link="/surveye" />
     </>
   );
 };

@@ -24,8 +24,8 @@ $primaryLight: #37414d;
 $boxShadow: 0px 4px 32px rgba(0, 0, 0, 0.05),
   -4px -4px 32px rgba(37, 43, 51, 0.05);
 
-$boxShadowHover: 0px 4px 32px rgba(0, 0, 0, 0.15),
-  -4px -4px 64px rgba(37, 43, 51, 0.12);
+$boxShadowHover: 0px 14px 40px rgba(37, 43, 51, 0.22),
+  -4px -4px 48px rgba(37, 43, 51, 0.12);
 
 $textDark: #727272;
 
@@ -117,10 +117,14 @@ h1 {
 h2,
 .text-h2 {
   @extend %headline;
-  font-size: 38px;
+  font-size: 28px;
 
   @media (min-width: $screen-s-min) {
     font-size: 36px !important;
+  }
+
+  @media (min-width: $screen-l-min) {
+    font-size: 40px !important;
   }
 
   @media (min-width: $screen-xl-min) {
@@ -160,8 +164,8 @@ li {
   transition: $transition;
   font-family: "Poppins";
   font-style: normal;
-  font-weight: 300 !important;
-  line-height: 160%;
+  font-weight: 400 !important;
+  line-height: 165%;
   text-align: left;
   margin: 0px;
 }
@@ -238,45 +242,48 @@ li {
 
 .text-l {
   @extend %text;
-  font-size: 14px;
+  font-size: 15px;
 
   @media (min-width: $screen-s-min) {
-    font-size: 14px !important;
+    font-size: 16px !important;
   }
 
   @media (min-width: $screen-l-min) {
-    font-size: 16px !important;
+    font-size: 17px !important;
   }
 }
 
 .text-m {
   @extend %text;
-  font-size: 12px;
+  font-size: 13px;
 
   @media (min-width: $screen-s-min) {
-    font-size: 12px !important;
+    font-size: 13px !important;
   }
 
-  @media (min-width: $screen-xl-min) {
+  @media (min-width: $screen-l-min) {
     font-size: 14px !important;
   }
 }
 
 .text-s {
   @extend %text;
-  font-size: 12px;
+  font-size: 13px;
 
   @media (min-width: $screen-s-min) {
-    font-size: 12px !important;
+    font-size: 13px !important;
   }
 
-  @media (min-width: $screen-xl-min) {
+  @media (min-width: $screen-l-min) {
     font-size: 14px !important;
   }
 }
 
 .main-content-container {
   width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  box-sizing: border-box;
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
@@ -299,9 +306,6 @@ li {
     &.headline-description {
       gap: 16px !important;
     }
-  }
-  @media (min-width: $screen-xl-min) {
-    width: 1200px !important;
   }
 }
 
@@ -381,9 +385,17 @@ body {
 
 #root {
   display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.App {
+  min-width: 0;
+  overflow-x: clip;
 }
 
 .main-background-container {
+  box-sizing: border-box;
   transition: $transition;
   display: flex;
   align-items: center;
@@ -391,19 +403,17 @@ body {
   flex-direction: column;
   transition: 100ms ease-out 100ms;
   height: fit-content !important;
-  padding: 40px 10%;
-  width: 80%;
+  padding: 40px 6%;
+  width: 100%;
+  min-width: 0;
 
   @media (min-width: $screen-s-min) {
-    padding: 56px 10% !important;
-    width: 80%;
+    padding: 56px 8% !important;
   }
 
   @media (min-width: $screen-l-min) {
+    padding: 64px 8% !important;
     gap: 80px !important;
-  }
-  @media (min-width: $screen-xl-min) {
-    width: 100%;
   }
 }
 
@@ -735,51 +745,131 @@ body {
   width: 24px;
 }
 
-button {
-  font-family: "Poppins";
+button,
+a.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: "Poppins" !important;
   font-style: normal;
-  font-weight: 600;
-  padding: 0 0;
-  line-height: 24px;
-  text-align: center;
-
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
   letter-spacing: 0.1px;
-  height: 56px;
-  border: none;
+  text-align: center;
+  text-decoration: none;
+  height: auto;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid $primaryMain;
   background-color: transparent;
+  color: $primaryMain;
+  box-shadow: none;
   cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 
-  transition: 100ms ease-out 100ms;
+  @include xl {
+    font-size: 15px !important;
+    padding: 10px 20px;
+  }
+
+  span {
+    color: inherit !important;
+  }
 }
 
 .container-white,
 .container-grey,
 .container-grey-light {
-  button {
-    box-shadow: 0 -2px 0 $primaryMain inset;
+  button,
+  a.btn-pill {
+    border-color: $primaryMain;
+    color: $primaryMain !important;
+    box-shadow: none;
+
     &:hover {
       cursor: pointer;
-      box-shadow: 0 -8px 0 $primaryMain inset;
+      background-color: $primaryMain;
+      color: $white !important;
+      box-shadow: none;
+      opacity: 1 !important;
     }
   }
 }
 
 .container-dark {
-  button {
-    box-shadow: 0 -2px 0 $white inset;
+  button,
+  a.btn-pill {
+    border-color: $white;
+    color: $white !important;
+    box-shadow: none;
+
     &:hover {
       cursor: pointer;
-      box-shadow: 0 -8px 0 $white inset;
+      background-color: $white;
+      color: $primaryMain !important;
+      box-shadow: none;
+      opacity: 1 !important;
     }
+  }
+}
+
+a.outlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "Poppins";
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 1.2;
+  color: $textDark !important;
+  text-decoration: none;
+  transition: color 150ms ease;
+
+  @include xl {
+    font-size: 15px !important;
+  }
+
+  span {
+    color: inherit !important;
+  }
+
+  &:hover {
+    color: #a82857 !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    opacity: 1 !important;
+  }
+}
+
+a.inline-prose-link {
+  font-family: inherit;
+  font-size: inherit !important;
+  font-weight: 500;
+  color: $primaryMain !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 150ms ease;
+
+  span {
+    color: inherit !important;
+  }
+
+  &:hover {
+    color: #a82857 !important;
+    opacity: 1 !important;
   }
 }
 
 .button-large {
   font-family: "Poppins";
-  font-size: 16px;
+  font-size: 15px;
 
   @include xl {
-    font-size: 20px;
+    font-size: 16px;
   }
 }
 
@@ -788,16 +878,16 @@ button {
   font-size: 14px;
 
   @include xl {
-    font-size: 18px;
+    font-size: 15px;
   }
 }
 
 .button-small {
   font-family: "Poppins";
-  font-size: 12px;
+  font-size: 13px;
 
   @include xl {
-    font-size: 16px;
+    font-size: 14px;
   }
 }
 

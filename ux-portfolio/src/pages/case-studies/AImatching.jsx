@@ -4,7 +4,6 @@ import "./../../style/style.scss";
 import "./../../components/case-study-components/CarouselProject.scss";
 
 import AIHero from "../../assets/images/AImatching/AImatching_hero.png";
-import LoadingScreen from "../LoadingScreen";
 import NextProject from "../../components/case-study-components/NextProject";
 
 import ProjectHero from "../../components/project-components/ProjectHero";
@@ -62,26 +61,13 @@ const AImatching = () => {
     return windowSize;
   }
 
-  window.onbeforeunload = function () {
-    setLoading(true);
-    window.scrollTo(0, 0);
-  };
-
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 1500);
-  }, []);
-
   const roleText = ["Researcher, Designer (lead)"];
   const toolsText = ["Figma, Dovetail, Miro, DataDog"];
-  const durationText = ["Jan 2024 - present"];
+  const durationText = ["Jan 2024 – Jun 2024"];
 
   const title = "It's AI match";
   const challenge =
-    "Our consultants faced the daily challenge of manually identifying and mapping the best fitting values of an internal database to customer data which consists of up to 75.000 rows. This process was not only time-consuming but also prone to inconsistencies and errors. However, a successful technical Proof of Concept (PoC) was deployed, demonstrating the capability of AI to propose the best match for each entry in the customer data file simultaneously. This breakthrough presented me with an exciting challenge: to reassess and enhance the consultant's workflow concerning the data matching in light of technological advancements.";
+    "Our consultants faced the daily challenge of manually identifying and mapping the best fitting values of an internal database to customer data which consists of up to 75,000 rows. This process was not only time-consuming but also prone to inconsistencies and errors. However, a successful technical Proof of Concept (PoC) was deployed, demonstrating the capability of AI to propose the best match for each entry in the customer data file simultaneously. This breakthrough presented me with an exciting challenge: to reassess and enhance the consultant's workflow concerning the data matching in light of technological advancements.";
   const solution =
     "Building on top of the PoC, we developed an AI-powered internal tool to assist our consultants in swiftly and confidently finding the best match from recommended options. This approach streamlined the search process, easing the mental burden on our users and offering intelligent support for daily work on customer data. We addressed both the need of identifying the right match and the management of large datasets simultaneously. Additionally, we integrated functionality to learn from user corrections, ensuring a sustainable method for continuously improving the AI model's training data with each use of our tool.";
   const description = (
@@ -126,7 +112,7 @@ const AImatching = () => {
         />
       }
       imageDescription={
-        "A screenshot of the research respository, illustrating the final clustering of the user insights to the left, and the aggregated top-level findings to right."
+        "A screenshot of the research repository, illustrating the final clustering of the user insights to the left, and the aggregated top-level findings to the right."
       }
       // content={
       // <img
@@ -480,7 +466,6 @@ const AImatching = () => {
 
   return (
     <>
-      {loading ? <LoadingScreen /> : null}
       {/* Hero */}
       <ProjectHero
         image={AIHero}
@@ -523,8 +508,8 @@ const AImatching = () => {
         content={[sd_block_6]}
       />
       <NextProject
-        project="Facilitating Data Collection"
-        button="View Project"
+        project="Supply-Network Data Collection Platform"
+        button="View case study"
         link="/data-collection"
       />
     </>

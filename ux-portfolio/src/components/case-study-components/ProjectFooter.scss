@@ -2,37 +2,35 @@
 
 .project-footer {
   background-color: $primaryMain;
-  align-items: flex-start !important;
   padding-top: 0px !important;
-  padding-bottom: 0px !important;
-  gap: 2px !important;
-  width: 90%;
+  padding-bottom: 28px !important;
 
-  transition: $transition;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-direction: column;
-  transition: 100ms ease-out 100ms;
-  height: fit-content !important;
-
-  @include s {
-    width: 90%;
-  }
-  @media (min-width: $screen-xl-min) {
-    max-width: 100%;
+  .project-footer-inner {
+    border-top: 1px solid rgba($white, 0.1);
+    padding-top: 20px;
+    gap: 4px !important;
+    align-items: flex-start;
   }
 
   p {
-    font-size: 12px;
-    margin-top: 0px;
-    margin-bottom: 4px;
+    font-family: "Poppins";
+    font-size: 12px !important;
+    line-height: 1.5;
+    margin: 0;
     text-align: left;
-    color: $textLight;
+    color: $textLight !important;
   }
 
   a {
+    font-family: "Poppins";
     font-size: 12px !important;
-    color: $textLight;
+    color: $textLight !important;
+    text-underline-offset: 2px;
+    transition: color 150ms ease;
+
+    &:hover {
+      color: #e88aa9 !important;
+      opacity: 1 !important;
+    }
   }
 }

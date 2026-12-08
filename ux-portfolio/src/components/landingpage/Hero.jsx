@@ -17,20 +17,33 @@ const Hero = (props) => {
           ) : null}
           <div id="hero-text-container">
             <h1>Hi, I'm Kathrin.</h1>
-            <p class="text-xl">
-              UX/UI Designer with a passion for health tech and assistive
-              technologies. Currently, I am designing{" "}
-              <span class="text-xl text-title">
-                human interaction with AI tools
+            <p className="text-xl">
+              HCI PhD candidate at LMU Munich researching{" "}
+              <span className="text-xl text-title">
+                how people read data visualizations
               </span>{" "}
-              to significantly and reliably automate manual workflows.
+              through eye tracking, EEG, and statistical modeling. Previously, I
+              spent four years running user research and designing{" "}
+              <span className="text-xl text-title">
+                AI and enterprise tools
+              </span>
+              .
             </p>
-            <ScrollIntoView
-              behavior="smooth"
-              selector="#portfolio-main-container"
-            >
-              <button className="button-large">View my work</button>
-            </ScrollIntoView>
+            <div className="hero-jump-links">
+              <ScrollIntoView behavior="smooth" selector="#research-section">
+                <button type="button" className="jump-link">
+                  Research projects <span aria-hidden="true">&#8595;</span>
+                </button>
+              </ScrollIntoView>
+              <ScrollIntoView
+                behavior="smooth"
+                selector="#portfolio-main-container"
+              >
+                <button type="button" className="jump-link">
+                  UX case studies <span aria-hidden="true">&#8595;</span>
+                </button>
+              </ScrollIntoView>
+            </div>
           </div>
           {props.width > 600 ? (
             <img

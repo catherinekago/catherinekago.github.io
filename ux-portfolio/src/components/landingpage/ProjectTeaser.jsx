@@ -28,21 +28,40 @@ const ProjectTeaser = (props) => {
   }, []);
 
   const textContainer = (
-    <div class="project-teaser-text-container">
+    <div className="project-teaser-text-container">
       <h3>{props.title}</h3>
-      <p class="text-l primaryMain">{props.description}</p>
-      <div class="chip-row-container">
+      <p className="text-l primaryMain">{props.description}</p>
+      <div className="chip-row-container">
+        {props.locked && (
+          <span
+            className="lock-chip"
+            title="Password protected (NDA)"
+            aria-label="Password protected"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+            </svg>
+          </span>
+        )}
         <Chip chipType="chip-primary" label={props.projectType} />
 
         {props.chips.map((chipLabel) => (
-          <Chip chipType="chip-secondary" label={chipLabel} />
+          <Chip key={chipLabel} chipType="chip-secondary" label={chipLabel} />
         ))}
       </div>
       {props.onClick ? (
-        <button onClick={props.onClick}>{props.button}</button>
+        <button className="button-medium" onClick={props.onClick}>
+          {props.button} <span aria-hidden="true">&#8594;</span>
+        </button>
       ) : (
-        <Link class="button-medium" to={props.link}>
-          <button>{props.button}</button>
+        <Link className="btn-pill button-medium" to={props.link}>
+          {props.button} <span aria-hidden="true">&#8594;</span>
         </Link>
       )}
     </div>

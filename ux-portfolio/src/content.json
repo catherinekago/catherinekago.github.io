@@ -1,48 +1,55 @@
 {
     "portfolio": {
         "testimonials": [
-                        {
-                "name": "Lena Rieger",
-                "occupation": "Senior UX/UI Designer",
+            {
+                "name": "Gor Davtyan",
+                "occupation": "Senior Software Engineer",
+                "discipline": "engineering",
                 "linkedin": "",
-                "quote": "Kathrin has the incredible superpower of seamlessly blending creativity with a deep understanding of user experience and tech principles. Her keen eye for detail, collaborative nature, and ability to meet deadlines make her an invaluable asset to any team. I wholeheartedly recommend Kathrin for her exceptional design skills and dedication to creating impactful user experiences."
+                "highlight": "proactive approach quickly set her apart, leading to her well-deserved transition to a full-time role",
+                "quote": "I had the pleasure of working with Kathrin during her time as a working student UI & UX designer, and I was consistently impressed by her talent and dedication. Kathrin’s hard work and proactive approach quickly set her apart, leading to her well-deserved transition to a full-time role. Her keen eye for design, user-centric approach, and commitment to excellence have made her an invaluable asset to our team. Kathrin’s journey from student to full-time employee is a testament to her exceptional capabilities and unwavering determination."
             },
             {
                 "name": "Beth Thayne",
                 "occupation": "Product Strategist",
+                "discipline": "product",
                 "linkedin": "",
+                "highlight": "asking the right questions at the right time, bringing focus and clarity to tasks",
                 "quote": "Kathrin's strength lies in asking the right questions at the right time, bringing focus and clarity to tasks. She demonstrates creativity and out-of-the-box thinking in prototyping, and her execution is unmatched. Kathrin designs with speed and quality while effectively communicating her intentions, process, and decisions at every stage. She is not only a talented designer but also a wonderful person, empathetic towards team members and dedicated to fostering a positive and enjoyable working environment."
+            },
+            {
+                "name": "Lena Rieger",
+                "occupation": "Senior UX/UI Designer",
+                "discipline": "design",
+                "linkedin": "",
+                "highlight": "seamlessly blending creativity with a deep understanding of user experience and tech principles",
+                "quote": "Kathrin has the incredible superpower of seamlessly blending creativity with a deep understanding of user experience and tech principles. Her keen eye for detail, collaborative nature, and ability to meet deadlines make her an invaluable asset to any team. I wholeheartedly recommend Kathrin for her exceptional design skills and dedication to creating impactful user experiences."
             }
-
         ],
         "featuredProjects": [
                                   {
-                "title": "It's AI match",
+                "title": "AI-Assisted Data Matching Tool",
                 "slug": "AImatching",
-                "description": "Leveraging AI to identify the perfect match for complex data.",
-                "button": "View Project",
+                "description": "Cut consultants' search time by up to 50% (user-reported) on datasets up to 75,000 rows through iterative interviews, concept testing, and close engineering collaboration.",
+                "button": "View case study",
                 "link": "/AI-matching",
-                "projectType": "Internal tool",
+                "projectType": "Internal AI tool",
                 "chips": [
-                    "Desktop first",
-                    "User research",
-                    "Data complexity", 
-                    "Interaction with AI"
+                    "Human-AI interaction",
+                    "Enterprise data"
                 ],
                 "password": "alohomora"
             },
                       {
-                "title": "Facilitating Data Collection",
+                "title": "Supply-Network Data Collection Platform",
                 "slug": "MVP",
-                "description": "Facilitating streamlined data collection and collaboration within an organization's network.",
-                "button": "View Project",
+                "description": "Designed a two-sided emissions data platform from scratch for major German and UK retailers, validated through persona interviews and click-prototype usability studies.",
+                "button": "View case study",
                 "link": "/data-collection",
-                "projectType": "B2B2C",
+                "projectType": "0-to-1 platform",
                 "chips": [
-                    "Desktop first",
-                    "Data complexity", 
-                    "Two-sided UI",
-                    "Incremental approach"
+                    "Two-sided workflow",
+                    "Enterprise"
                 ],
                 "password": "alohomora"
             },
@@ -50,18 +57,27 @@
                         {
                 "title": "ClimatePartner YOU",
                 "slug": "CPYou",
-                "description": "Empowering individuals to calculate their carbon footprint to take climate action.",
-                "button": "View Project",
+                "description": "Designed a mobile-first carbon footprint experience through user interviews, iterative prototyping, and usability testing.",
+                "button": "View case study",
                 "link": "/cp-you",
-                "projectType": "B2C",
+                "projectType": "Mobile app",
                 "chips": [
-
-                    "Mobile first",
-                    "User interviews",
-                    "Branding",
-                    "Prototype testing"
+                    "B2C",
+                    "Concept to prototype"
                 ],
                 "password": "alohomora"
+            },
+            {
+                "title": "SurvEye",
+                "slug": "SurvEye",
+                "description": "Designed and evaluated gaze-based questionnaire interfaces through eye-tracking usability tests to make digital forms accessible for people with manual impairments.",
+                "button": "View case study",
+                "link": "/surveye",
+                "projectType": "Gaze interface",
+                "chips": [
+                    "Accessibility",
+                    "Usability testing"
+                ]
             }
         ],
 
@@ -72,29 +88,29 @@
         
                 "title": "Gaze and Visual Impairment",
                 "slug": "GazeVisualImpairment",
-                "description": "Investigating the design visual cues to make eye contact accessible to visually impaired individuals.",
+                "description": "Interviewed 8 visually impaired job candidates and piloted three VR gaze cues to make nonverbal interview signals accessible (ACM AHs '26, Honorable Mention).",
                 "button": "View Case Study",
                 "link": "/gaze-visual-impairment",
                 "projectType": "Master's thesis",
                 "chips": [
                     "Accessibility",
-                    "Persona Interviews",
-                    "VR Prototype",
-                    "User Study"
+                    "User interviews",
+                    "VR prototype",
+                    "User study"
                 ]
             },
                             {
                 "title": "SurvEye",
                 "slug": "SurvEye",
-                "description": "Exploring the design of user interfaces for gaze-based questionnaires for manually impaired individuals.",
+                "description": "Designed and evaluated gaze-based questionnaire interfaces to make digital forms accessible for people with manual impairments.",
                 "button": "View Case Study",
                 "link": "/surveye",
                 "projectType": "Bachelor's thesis",
                 "chips": [
                     "Accessibility",
-                    "Prototyping",
-                    "User Testing",
-                    "Design Guidelines"
+                    "Eye tracking",
+                    "Usability testing",
+                    "Design guidelines"
                 ]
             }
 

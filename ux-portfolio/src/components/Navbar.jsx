@@ -5,8 +5,7 @@ import { Route, Routes, Link, useLocation } from "react-router-dom";
 import "./Navbar.scss";
 import About from "../pages/About";
 import Landingpage from "../pages/Landingpage";
-
-import resume from "../assets/pdfs/Kathrin-Schnizer_CV_EN.pdf";
+import Publications from "../pages/Publications";
 import Contact from "../pages/Contact";
 import SurvEye from "../pages/case-studies/SurvEye";
 import DesignSystem from "../pages/case-studies/DesignSystem";
@@ -21,15 +20,16 @@ const Navbar = () => {
     // Setting a different color for each route
     // Can also be classes or other custom styling
     color: {
-      ["/contact"]: "nav-container dark",
+      ["/contact"]: "nav-container light",
       ["/design-system"]: "nav-container light",
       ["/surveye"]: "nav-container light",
       ["/data-collection"]: "nav-container light",
       ["/about"]: "nav-container light",
+      ["/publications"]: "nav-container light",
       ["/"]: "nav-container light",
-      ["/cp-you"]: "nav-container dark",
-      ["/gaze-visual-impairment"]: "nav-container dark",
-      ["/AI-matching"]: "nav-container dark",
+      ["/cp-you"]: "nav-container light",
+      ["/gaze-visual-impairment"]: "nav-container light",
+      ["/AI-matching"]: "nav-container light",
     },
   };
 
@@ -38,20 +38,51 @@ const Navbar = () => {
       <div class={styles.color[pathname]}>
         <nav>
           <Link id="nav-home" to="/">
-            KS
+            <span className="nav-brand-dot" aria-hidden="true" />
+            <span className="nav-brand-name">Kathrin Schnizer</span>
+            <span className="nav-brand-role"> / HCI Researcher</span>
           </Link>
           <div id="nav-items-container">
-            <Link class="nav-item text-l" to="/">
+            <Link
+              className={`nav-item text-l${
+                pathname === "/" ||
+                [
+                  "/AI-matching",
+                  "/data-collection",
+                  "/cp-you",
+                  "/gaze-visual-impairment",
+                  "/surveye",
+                  "/design-system",
+                ].includes(pathname)
+                  ? " active"
+                  : ""
+              }`}
+              to="/"
+            >
               Portfolio
             </Link>
-            <Link class="nav-item text-l" to="/about">
-              About
+            <Link
+              className={`nav-item text-l${
+                pathname === "/publications" ? " active" : ""
+              }`}
+              to="/publications"
+            >
+              Publications
             </Link>
-            {/* eslint-disable-next-line */}
-            <a href={resume} target="_blank" class="nav-item text-l" to="/">
-              Resume
-            </a>
-            <Link class="nav-item text-l" to="/contact">
+            <Link
+              className={`nav-item text-l${
+                pathname === "/about" ? " active" : ""
+              }`}
+              to="/about"
+            >
+              About & CV
+            </Link>
+            <Link
+              className={`nav-item text-l${
+                pathname === "/contact" ? " active" : ""
+              }`}
+              to="/contact"
+            >
               Contact
             </Link>
           </div>
@@ -59,6 +90,7 @@ const Navbar = () => {
       </div>
       <Routes>
         <Route path="/" element={<Landingpage />} />
+        <Route path="/publications" element={<Publications />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/surveye" element={<SurvEye />} />

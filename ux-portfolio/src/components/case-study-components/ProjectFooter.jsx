@@ -1,23 +1,35 @@
 import React from "react";
 import "./ProjectFooter.scss";
 
-const ProjectFooter = (props) => {
+const ProjectFooter = () => {
   return (
-    <div class="container-dark project-footer">
-      <p class="text-small">
-        This site is carefully and soulfully hand-crafted.
-      </p>
-      <p class="text-small">
-        Illustrations courtesy of{" "}
-        <a class="inline-link" href="http://www.freepik.com/">
-          Freepik
-        </a>{" "}
-        and{" "}
-        <a class="inline-link" href="http://www.storyset.com/">
-          Storyset.
-        </a>
-      </p>
+    <div className="main-background-container container-dark project-footer">
+      <div className="main-content-container project-footer-inner">
+        <p>This site is carefully and soulfully hand-crafted.</p>
+        <p>
+          Illustrations courtesy of{" "}
+          <a
+            className="inline-link"
+            href="https://www.freepik.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Freepik
+          </a>{" "}
+          and{" "}
+          <a
+            className="inline-link"
+            href="https://storyset.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Storyset
+          </a>
+          .
+        </p>
+      </div>
     </div>
   );
 };
+
 export default ProjectFooter;

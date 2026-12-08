@@ -8,8 +8,8 @@ const NextProject = (props) => {
       <p class="text-light next-text">
         Next: <span class="text-light text-title">{props.project}</span>
       </p>
-      <Link class="button-medium" to={props.link}>
-        <button>{props.button}</button>
+      <Link className="btn-pill button-medium" to={props.link}>
+        {props.button} <span aria-hidden="true">&#8594;</span>
       </Link>
     </div>
   );
