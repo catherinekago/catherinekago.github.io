@@ -1,49 +1,21 @@
-import React from "react";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import "./../../style/style.scss";
 import ProjectHero from "../../components/project-components/ProjectHero";
-import CaseStudyHeader from "../../components/case-study-components/CaseStudyHeader";
 import CaseStudyOverview from "../../components/case-study-components/CaseStudyOverview";
 import CaseStudyDescription from "../../components/case-study-components/CaseStudyDescription";
-import ItemGroup from "../../components/groups/ItemGroup";
 import ContentBlock from "../../components/case-study-components/ContentBlock";
 import CaseStudyContent from "../../components/case-study-components/CaseStudyContent";
 import NextProject from "../../components/case-study-components/NextProject";
+import BeforeAfterSlider from "../../components/case-study-components/BeforeAfterSlider";
+import CardGroup from "../../components/groups/CardGroup";
 
 import mvp_hero from "../../assets/images/MVP/mvp_hero.png";
 import mvp_discovery_personas from "../../assets/images/MVP/mvp_discovery_personas.svg";
-import mvp_discovery_empathy from "../../assets/images/MVP/mvp_empathy.jpg";
 import mvp_design_userflow from "../../assets/images/MVP/mvp_design_flow.jpg";
-import mvp_trialRun from "../../assets/images/MVP/mvp_trialRun.jpg";
-import mvp_deliveryprep from "../../assets/images/MVP/mvp_deliveryprep.png";
-import mvp_vision from "../../assets/images/MVP/mvp_vision_flow.jpg";
-import mvp_realData from "../../assets/images/MVP/mvp_design_realdata.png";
 import mvp_partner_product from "../../assets/images/MVP/mvp_partner_product.png";
-import mvp_partner_product_refined from "../../assets/images/MVP/mvp_partner_product_refined.png";
 import mvp_customer_product from "../../assets/images/MVP/mvp_customer_product.png";
-import mvp_refinement_flow from "../../assets/images/MVP/mvp_refinement_flow.jpg";
-import mvp_refinement_impr1 from "../../assets/images/MVP/mvp_refinement_impr_1.jpg";
-
-import icon_role from "../../assets/icons/quotes.svg";
-import icon_tools from "../../assets/icons/tools.svg";
-import icon_duration from "../../assets/icons/duration.svg";
-
-import icon_onboarding from "../../assets/icons/onboarding.svg";
-import icon_progress from "../../assets/icons/track_progress.svg";
-import icon_registration from "../../assets/icons/registration.svg";
-import icon_dataEntry from "../../assets/icons/data_entry.svg";
-import icon_knowledge from "../../assets/icons/knowledge.svg";
-import icon_cycle from "../../assets/icons/cycle.svg";
-
-import icon_support from "../../assets/icons/support.svg";
-import icon_company from "../../assets/icons/company.svg";
-import icon_partner from "../../assets/icons/partner.svg";
-
-import icon_support_light from "../../assets/icons/icon_support_light.svg";
-import icon_company_light from "../../assets/icons/icon_company_light.svg";
-import icon_partner_light from "../../assets/icons/icon_partner_light.svg";
-
-import CardGroup from "../../components/groups/CardGroup";
+import mvp_partner_before_main from "../../assets/images/MVP/mvp_partner_before_main.png";
+import mvp_partner_refined_main from "../../assets/images/MVP/mvp_partner_refined_main.png";
 
 const MVP = () => {
   const size = useWindowSize();
@@ -52,86 +24,94 @@ const MVP = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  // Hook
   function useWindowSize() {
-    // Initialize state with undefined width/height so server and client renders match
     const [windowSize, setWindowSize] = useState({
       width: undefined,
       height: undefined,
     });
     useEffect(() => {
-      // Handler to call on window resize
       function handleResize() {
-        // Set window width/height to state
         setWindowSize({
           width: window.innerWidth,
           height: window.innerHeight,
         });
       }
-      // Add event listener
       window.addEventListener("resize", handleResize);
-      // Call handler right away so state gets updated with initial window size
       handleResize();
-      // Remove event listener on cleanup
       return () => window.removeEventListener("resize", handleResize);
-    }, []); // Empty array ensures that effect is only run on mount
+    }, []);
     return windowSize;
   }
 
-  const roleText = ["Researcher, Designer (team & solo)"];
+  const roleText = ["UX Researcher & Designer (team & solo)"];
   const toolsText = ["Figma, Dovetail, Miro"];
-  const durationText = ["October 2021 - December 2023", "(26 mo. total)"];
+  const durationText = ["Oct 2021 – Dec 2023", "(26 months)"];
 
-  const title = "Facilitating Data Collection";
-  const overview =
-    "Facilitating streamlined data collection and collaboration within an organization's network, empowering them to make well-informed strategic decisions.";
+  const title = "Supply-Network Data Collection Platform";
   const challenge =
-    "Companies strive to obtain crucial firsthand data from their partner organizations, which is essential for making well-informed strategic decisions. However, the partners oftentimes don't know where to begin, how to acquire the requested data, and have to navigate multiple platforms and formats through which data is requested.";
+    "Enterprise companies rely on firsthand data from their partner organizations for strategic reporting, yet partners often do not know where to start, how to gather the required figures, or how to juggle competing spreadsheets and platforms across customers.";
   const solution =
-    "We created a scalable, two-sided platform for major German and UK retailers and their global supply networks that streamlines data sharing between partner organizations and multiple companies. It offers a simplified input process with guidance for accurate reporting and provides recommendations to improve data quality based on an analysis of the provided data.";
+    "We created a scalable, two-sided platform for major German and UK retailers and their global supply networks that streamlines recurring data sharing between partner organizations and multiple companies, pairing guided input with automated data-quality recommendations.";
   const description = (
     <CaseStudyDescription
-      roleIcon={icon_role}
       roleText={roleText}
-      toolsIcon={icon_tools}
       toolsText={toolsText}
-      durationIcon={icon_duration}
       durationText={durationText}
     />
   );
 
   const personas = [
     {
-      icon: icon_support,
+      title: "Consultants",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-primary">
-          <span class="text-l text-title text-primary">Our consultants</span>{" "}
-          <br />
-          need a standardized process that reduces administrative work involved
-          in collecting partner organizations' data for our customers.
+        <p className="text-l text-primary">
+          Needed a standardized process that cuts down the manual administrative
+          work of collecting partner data on behalf of enterprise customers.
         </p>
       ),
     },
     {
-      icon: icon_company,
+      title: "Retail customers",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+          <line x1="9" y1="22" x2="9" y2="18" />
+          <line x1="15" y1="22" x2="15" y2="18" />
+          <line x1="9" y1="6" x2="9.01" y2="6" />
+          <line x1="15" y1="6" x2="15.01" y2="6" />
+          <line x1="9" y1="10" x2="9.01" y2="10" />
+          <line x1="15" y1="10" x2="15.01" y2="10" />
+          <line x1="9" y1="14" x2="9.01" y2="14" />
+          <line x1="15" y1="14" x2="15.01" y2="14" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-primary">
-          <span class="text-l text-title text-primary">Customers</span> <br />
-          need to access their partner organizations' firsthand data to make
-          informed and strategic decisions.
+        <p className="text-l text-primary">
+          Needed reliable access to firsthand data across their supply networks
+          to track progress and make strategic decisions.
         </p>
       ),
     },
     {
-      icon: icon_partner,
+      title: "Partner organizations",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-primary">
-          <span class="text-l text-title text-primary">
-            Partner organisations
-          </span>{" "}
-          <br />
-          need an easy way to fulfill their customers' data requests to maintain
-          their partnerships.
+        <p className="text-l text-primary">
+          Needed a low-friction way to fulfill recurring customer data requests
+          and maintain commercial partnerships.
         </p>
       ),
     },
@@ -140,45 +120,45 @@ const MVP = () => {
   const discovery_contentblock_1 = (
     <ContentBlock
       size={size}
+      headline={<h3>Stakeholder interviews & unmet needs</h3>}
       text={
-        <p class="text-l primaryMain">
-          We conducted
-          <span class="text-l text-title"> persona interviews </span>
-          with the three main stakeholder groups of our solution to uncover{" "}
-          <span class="text-l text-title"> the primary unmet needs </span> that
-          our solution should address:
+        <p className="text-l primaryMain">
+          We conducted{" "}
+          <span className="text-l text-title">persona interviews</span> with all
+          three stakeholder groups to uncover the{" "}
+          <span className="text-l text-title">primary unmet needs</span> our
+          two-sided platform had to address:
         </p>
       }
       content={
-        <CardGroup items={personas} textAlign="center" maxPerRow="three" />
+        <CardGroup items={personas} textAlign="left" maxPerRow="three" />
       }
     />
   );
+
   const discovery_contentblock_2 = (
     <ContentBlock
       imgType="confidential"
       size={size}
+      headline={<h3>Personas & empathy maps</h3>}
       text={
-        <p class="text-l primaryMain">
-          Based on the information we derived from the persona interviews, we
-          created
-          <span class="text-l text-title"> personas </span>
-          and <span class="text-l text-title"> empathy maps </span> to build our
-          further efforts on.
+        <p className="text-l primaryMain">
+          From the interviews and usability sessions, I extracted the key
+          insights in Dovetail, created the{" "}
+          <span className="text-l text-title">personas</span>, and built{" "}
+          <span className="text-l text-title">empathy maps</span> jointly with
+          the team to align product, engineering, and consulting around all
+          three perspectives.
         </p>
       }
       content={
         <img
-          class="main-content-container"
+          className="main-content-container"
           src={mvp_discovery_personas}
-          alt={
-            "The image shows the three personas of our stakeholders, stacked upon each other. The persona displays information on their demographics, values, role description, challenges, needs and opportunities. Next to the personas, an empathy map is displayed, with sticky notes in the four quadrants say, think, do, and feel.However, it is an altered version containing less information and more placeholders to maintain confidentiality."
-          }
+          alt="Stacked stakeholder personas and an empathy map covering say, think, do, and feel quadrants, anonymized with placeholder labels."
         />
       }
-      imageDescription={
-        "A screenshot of the aggregated persona insights. For every group, we created a persona and an empathy map to help us to keep an eye on all three personas in the further design process."
-      }
+      imageDescription="Aggregated persona and empathy-map synthesis used to keep all three stakeholder groups aligned across the design process."
     />
   );
 
@@ -186,85 +166,87 @@ const MVP = () => {
     <ContentBlock
       imgType="confidential"
       size={size}
+      headline={<h3>Mapping the two-sided user flow</h3>}
       text={
-        <p class="text-l text-primary">
-          We created
-          <span class="text-l text-title text-primary"> user flows </span>
-          for our two user groups and obtained early feedback from our
-          consultants.
+        <p className="text-l text-primary">
+          We mapped interlocking{" "}
+          <span className="text-l text-title text-primary">user flows</span> for
+          both customers and partner organizations, then gathered early feedback
+          from internal consultants.
         </p>
       }
       content={
         <img
-          class="main-content-container"
+          className="main-content-container"
           src={mvp_design_userflow}
-          alt={
-            "The image visualizes the user flows of the customer and the partner organization. We combined both flows on the intersection where the customer starts the partner's pathway to highlight how the two flows relate to each other, and what steps of one flow preceed subsequent steps of the other flow. The steps are portrayed by sticky notes along a horizontal arrow. However, it is an altered version containing less information and more generic labels to maintain confidentiality."
-          }
+          alt="Combined customer and partner organization user flows showing where customer invitations trigger partner onboarding and reporting steps, anonymized for confidentiality."
         />
       }
-      imageDescription={
-        "A high level visualization of the user flow that we envisioned for both customers and partner organizations to support data collection for both user groups. For the customer, our focus lay on enabling easy management and access to their partner organizations' data. For partner organizations on the other side, we needed to to enable them to easily add and share their data with their customers."
-      }
+      imageDescription="High-level two-sided flow connecting customer invitation and data-management steps with partner onboarding and submission."
     />
   );
 
   const keyConcepts = [
     {
-      icon: icon_onboarding,
+      title: "Onboarding",
+      badges: [{ label: "Customer", tone: "customer" }],
       text: (
-        <p class="text-l text-primary">
-          <span class="text-l text-title text-primary">Onboarding</span> <br />
-          Enabling our customers to invite their partner organizations to share
-          their data
+        <p className="text-l text-primary">
+          Letting customers invite their partner organizations directly into the
+          platform.
         </p>
       ),
     },
     {
-      icon: icon_progress,
+      title: "Progress tracking",
+      badges: [{ label: "Customer", tone: "customer" }],
       text: (
-        <p class="text-l text-primary">
-          <span class="text-l text-title text-primary">Progress</span> <br />
-          Providing an overview of the submitted data to our customers
+        <p className="text-l text-primary">
+          Giving customers a live overview of invitation status and submitted
+          partner data.
         </p>
       ),
     },
     {
-      icon: icon_registration,
+      title: "Recurrence",
+      badges: [
+        { label: "Customer", tone: "customer" },
+        { label: "Partner", tone: "partner" },
+      ],
       text: (
-        <p class="text-l text-primary">
-          <span class="text-l text-title text-primary">Registration</span>{" "}
-          <br />
-          Enabling invited partner organizations to register
+        <p className="text-l text-primary">
+          Supporting annual data collection cycles without forcing partners to
+          start from scratch each year.
         </p>
       ),
     },
     {
-      icon: icon_dataEntry,
+      title: "Registration",
+      badges: [{ label: "Partner", tone: "partner" }],
       text: (
-        <p class="text-l text-primary">
-          <span class="text-l text-title text-primary">Data Entry</span> <br />
-          Providing data collection forms to collect required information from
-          the partner organizations
+        <p className="text-l text-primary">
+          Streamlining self-service account setup for invited partner
+          organizations.
         </p>
       ),
     },
     {
-      icon: icon_knowledge,
+      title: "Guided data entry",
+      badges: [{ label: "Partner", tone: "partner" }],
       text: (
-        <p class="text-l text-primary">
-          <span class="text-l text-title text-primary">Knowledge</span> <br />
-          Integrating video and recommendation materials to share our
-          consultants‘ domain knowledge
+        <p className="text-l text-primary">
+          Structured forms tailored to collect consistent figures from partners
+          at varying levels of expertise.
         </p>
       ),
     },
     {
-      icon: icon_cycle,
+      title: "Embedded knowledge",
+      badges: [{ label: "Partner", tone: "partner" }],
       text: (
-        <p class="text-l text-primary">
-          <span class="text-l text-title text-primary">Recurrance</span> <br />
-          Enabling our customers to collect data on a yearly basis
+        <p className="text-l text-primary">
+          Integrating short videos and recommendations to scale consultants'
+          domain knowledge inside the UI.
         </p>
       ),
     },
@@ -273,306 +255,255 @@ const MVP = () => {
   const design_contentblock_2 = (
     <ContentBlock
       size={size}
+      headline={<h3>Core platform capabilities</h3>}
       text={
-        <p class="text-l primaryMain">
-          Based on our stakeholders’ feedback we generated ideas on solutions
-          that address the identified needs.
-          <span class="text-l text-title text-primary"> Key concepts </span>
-          we addressed within our ideation included:
+        <p className="text-l primaryMain">
+          Grounded in stakeholder feedback, our ideation centered on six{" "}
+          <span className="text-l text-title text-primary">key concepts</span>{" "}
+          spanning both sides of the platform:
         </p>
       }
       content={
-        <CardGroup items={keyConcepts} textAlign="center" maxPerRow="three" />
+        <CardGroup items={keyConcepts} textAlign="left" maxPerRow="three" />
       }
     />
   );
 
   const design_contentblock_3 = (
     <ContentBlock
-      imgType="confidential"
-      imgPos="right"
       size={size}
+      headline={<h3>Interactive prototyping, customer trial & real-data check</h3>}
       text={
-        <p class="text-l text-primary">
-          We collaborated with one of our customers to do a
-          <span class="text-l text-title text-primary">
-            {" "}
-            trial to test our MVP Figma prototype holistically.{" "}
+        <p className="text-l text-primary">
+          Iterating alongside a senior designer, I turned static screens into{" "}
+          <span className="text-l text-title text-primary">
+            interactive Figma prototypes with full state transitions
           </span>
-          Within this trial, we received insights from our customer as well as
-          from three of their partner organizations which we integrated in
-          another iteration over the designs.
+          . We tested the end-to-end flow in a holistic trial with a retail
+          customer and three of their partner organizations, and stress-tested
+          our data model against{" "}
+          <span className="text-l text-title text-primary">
+            20+ real partner datasets
+          </span>{" "}
+          before finalizing the MVP.
         </p>
-      }
-      content={
-        <img
-          class="main-content-container"
-          src={mvp_trialRun}
-          alt={
-            "The image visualizes the timeline for our trial run. We started out with a persona interview of the customer, followed by persona interviews of three of their partner organizations. We then continued to evaluate the interviews and the example data we received from them and finalized the prototypes. We conducted testing of the customer facing interface, followed by testing the prototypes for the partner organization facing interface with the three partners. We then implemented their feedback and prepared our designs for delivery."
-          }
-        />
-      }
-      imageDescription={
-        "The visualization outlines our testing plan for the trial run. In the first round, we focused on testing the high level concept, which we then refined based on the feedback we received, to bring into a second round in the form of a sophisticated click-prototype."
       }
     />
   );
 
-  // const design_contentblock_4 = (
-  //   <ContentBlock
-  //     imgType="confidential"
-  //     imgPos="right"
-  //     alignment="horizontal"
-  //     size={size}
-  //     headline={<h3>Reality check</h3>}
-  //     text={
-  //       <p class="text-l text-primary">
-  //         We further
-  //         <span class="text-l text-title text-primary">
-  //           {" "}
-  //           validated our designs with real data.{" "}
-  //         </span>
-  //         So we reached out to a customer that had 20+ data sets already
-  //         available from their partner organizations. We tested our proposed
-  //         partner organization flow with three data sets to test its
-  //         applicability to real world data. We further performed a data analysis
-  //         on all data sets to validate our concept for the data overview on
-  //         customer side.
-  //       </p>
-  //     }
-  //     content={<img class="img-two-columns" src={mvp_realData} alt={"todo"} />}
-  //   />
-  // );
-
-  // const design_contentblock_4 = (
-  //   <ContentBlock
-  //     imgType="confidential"
-  //     imgPos="right"
-  //     alignment="vertical"
-  //     size={size}
-  //     text={
-  //       <p class="text-l text-primary">
-  //         I prepared our designs for the implementation, considering
-  //         <span class="text-l text-title text-primary">
-  //           {" "}
-  //           different states, responsive behavior, and supplementary
-  //           documentation
-  //         </span>{" "}
-  //         to ensure a smooth handover.
-  //       </p>
-  //     }
-  //     content={
-  //       <img
-  //         class="main-content-container"
-  //         src={mvp_deliveryprep}
-  //         alt={
-  //           "A screenshot of the main screens of the partner organization flow in Figma, including with a registration page, a dashboard overview, a data entry form, and a section with graphs for comparing oneself with different organizations."
-  //         }
-  //       />
-  //     }
-  //   />
-  // );
-
-  const delivery_contentblock_1 = (
+  const delivery_contentblock = (
     <ContentBlock
-      imgType="confidential"
-      imgPos="right"
-      alignment="vertical"
       size={size}
+      headline={<h3>Two-sided platform dashboards</h3>}
       text={
-        <p class="text-l text-primary">
-          Through our data collection tool, our
-          <span class="text-l text-title text-primary"> customers</span> were
-          now able to
-          <span class="text-l text-title text-primary">
-            {" "}
-            invite their partner organizations
-          </span>{" "}
-          to provide their data on an ongoing basis to{" "}
-          <span class="text-l text-title text-primary">
-            {" "}
-            track and analyze{" "}
-          </span>{" "}
-          the collected data.
-        </p>
-      }
-      content={
-        <img
-          class="main-content-container"
-          src={mvp_customer_product}
-          alt={
-            "A screenshot of the main screens of the partner organization flow in Figma, including with a registration page, a dashboard overview, a data entry form, and a section with graphs for comparing oneself with different organizations."
-          }
-        />
-      }
-      imageDescription={
-        "The final screen design of the customer dashboard - slighlty modified to ensure confidentiality."
-      }
-    />
-  );
-
-  const delivery_contentblock_2 = (
-    <ContentBlock
-      imgType="confidential"
-      imgPos="right"
-      alignment="vertical"
-      size={size}
-      text={
-        <p class="text-l text-primary">
-          Our solution further enabled
-          <span class="text-l text-title text-primary">
-            {" "}
-            partner organizations{" "}
-          </span>{" "}
-          to
-          <span class="text-l text-title text-primary">
-            {" "}
-            register, enter their data, track their progress{" "}
-          </span>{" "}
-          and understand how their data{" "}
-          <span class="text-l text-title text-primary">
-            {" "}
-            compared to others.{" "}
+        <p className="text-l text-primary">
+          I finalized the UI designs,{" "}
+          <span className="text-l text-title text-primary">
+            responsive breakpoints, documentation, and engineering handoff
+            artifacts
           </span>
+          . Both interfaces shipped side by side (slightly modified below for
+          confidentiality):
         </p>
       }
       content={
-        <img
-          class="main-content-container"
-          src={mvp_partner_product}
-          alt={
-            "A screenshot of the main screens of the partner organization flow in Figma, including with a registration page, a dashboard overview, a data entry form, and a section with graphs for comparing oneself with different organizations."
-          }
-        />
-      }
-      imageDescription={
-        "The final screen design of the partner organization dashboard - slighlty modified to ensure confidentiality."
+        <div className="case-quad-panels">
+          <figure className="case-tri-panel">
+            <div className="case-tri-label">
+              <strong>
+                <span className="case-inline-role-tag customer">Customer</span>{" "}
+                dashboard
+              </strong>
+              <span>
+                Invite partner organizations, monitor submission status in real
+                time, and analyze supply-network data.
+              </span>
+            </div>
+            <img
+              src={mvp_customer_product}
+              alt="Final anonymized customer dashboard showing partner invitation counts, submission progress by category, and a searchable partner status table."
+            />
+          </figure>
+          <figure className="case-tri-panel">
+            <div className="case-tri-label">
+              <strong>
+                <span className="case-inline-role-tag partner">Partner</span>{" "}
+                organization dashboard
+              </strong>
+              <span>
+                Register, submit recurring figures with guided help, track
+                completion, and benchmark against peers.
+              </span>
+            </div>
+            <img
+              src={mvp_partner_product}
+              alt="Final anonymized partner organization dashboard showing guided data-entry cards, status indicators, embedded knowledge videos, and benchmarking charts."
+            />
+          </figure>
+        </div>
       }
     />
   );
 
-  const threeReasonsWhy = [
+  const refinementCards = [
     {
-      icon: icon_support_light,
-      alt: "An icon showing an individual wearing a headset.",
+      title: "Clarify the recurring cycle",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-light">
-          Our MVP{" "}
-          <span class="text-l text-title">
-            {" "}
-            reduces the manual work of our consultants to a single action,
-          </span>{" "}
-          which is to click a single button to grant the customer access to the
-          platform.
+        <p className="text-l text-primary">
+          Replaced the linear progress bar with a circular cycle graphic and
+          on-demand "Learn why" guidance explaining annual re-entry.
         </p>
       ),
     },
     {
-      icon: icon_company_light,
-      alt: "An icon showing two stylistic buildings.",
+      title: "Support incremental editing",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-light">
-          Status as of January 2024, our tool{" "}
-          <span class="text-l text-title">
-            enabled our main customers to request 1.600+ of their partner
-            organizations to provide their data
-          </span>{" "}
-          on a reocurring basis to easily collect streamlined data achieve their
-          business goals.
+        <p className="text-l text-primary">
+          Replaced view-only published states with direct editing and clear
+          checklists showing which sub-fields are still missing.
         </p>
       ),
     },
     {
-      icon: icon_partner_light,
-      alt: "An icon showing two individuals shaking hands.",
+      title: "Highlight open actions",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-light">
-          The partner organizations of our main customers{" "}
-          <span class="text-l text-title text-light">
-            can provide a set of data once and share it with multiple companies
-          </span>{" "}
-          using our platform. The firsthand data that we obtained from the
-          partners further enabled us to{" "}
-          <span class="text-l text-title text-light">
-            systematically adapt our solution
-          </span>{" "}
-          to better match their level of expertise.
+        <p className="text-l text-primary">
+          Added amber top-border status markers and consistent primary CTA
+          placement so required tasks stand out at a glance.
         </p>
       ),
     },
   ];
 
-  const refinement_contentblock_1 = (
+  const refinement_contentblock = (
     <ContentBlock
-      imgType="confidential"
-      imgPos="right"
-      alignment="vertical"
       size={size}
+      headline={<h3>Iterating the partner dashboard from live feedback</h3>}
       text={
-        <p class="text-l text-primary">
-          After successfully launching our MVP, we worked closely together with
-          <span class="text-l text-title text-primary">
-            {" "}
-            first level support{" "}
+        <p className="text-l text-primary">
+          After launch, I led the post-launch trial and iteration alongside{" "}
+          <span className="text-l text-title text-primary">
+            first-level support
           </span>{" "}
-          and our
-          <span class="text-l text-title text-primary"> key customers. </span>
-          Drawing from feedback based on actual user interaction with our
-          product, we recognized{" "}
-          <span class="text-l text-title text-primary">
-            {" "}
-            the need to highlight the recurring character of the data entry
-            process.{" "}
-          </span>{" "}
+          and{" "}
+          <span className="text-l text-title text-primary">key customers</span>.
+          Synthesizing live usability and support feedback revealed that
+          partners treated submission as a one-off task rather than a{" "}
+          <span className="text-l text-title text-primary">
+            recurring annual cycle
+          </span>
+          , leading to three targeted updates on the partner dashboard:
         </p>
       }
       content={
-        <img
-          class="main-content-container"
-          src={mvp_refinement_flow}
-          alt={
-            "The image visualizes the user flow of the partner organization, with the loop from the end of the linear journey of one-time data entry back to data entry of the first data type as the identified challenge."
-          }
-        />
-      }
-      imageDescription={
-        "Our implemented flow caused confusion for partner organizations when they were asked to provide data again. To ensure that this does not block customers from receiving data, we investigated the current circular flow and how to improve it further."
+        <div className="case-split-cards-visual">
+          <CardGroup items={refinementCards} textAlign="left" />
+          <figure className="case-split-visual">
+            <BeforeAfterSlider
+              beforeSrc={mvp_partner_before_main}
+              afterSrc={mvp_partner_refined_main}
+              beforeAlt="Original shipped partner dashboard with a linear progress bar and view-only published cards."
+              afterAlt="Updated partner dashboard incorporating the circular reporting cycle graphic, editable published data cards with sub-field checklists, amber required-action markers, and consistent primary CTAs."
+              initialPosition={46}
+            />
+            <figcaption className="text-comment">
+              Drag the slider to compare the initial MVP (left) against the
+              post-launch iteration (right).
+            </figcaption>
+          </figure>
+        </div>
       }
     />
   );
 
-  const refinement_contentblock_2 = (
-    <ContentBlock
-      imgType="confidential"
-      imgPos="right"
-      alignment="vertical"
-      size={size}
-      text={
-        <p class="text-l text-primary">
-          This resulted in another essential iteration over the partner
-          organization dashboard:
+  const impactCards = [
+    {
+      title: "One-click consultant onboarding",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      ),
+      text: (
+        <p className="text-l text-primary">
+          Reduced consultants' manual setup work to a single action to grant
+          each enterprise customer access to the platform.
         </p>
-      }
+      ),
+    },
+    {
+      title: "1,600+ partners invited",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+          <polyline points="17 6 23 6 23 12" />
+        </svg>
+      ),
+      text: (
+        <p className="text-l text-primary">
+          As of January 2024, retail customers had invited{" "}
+          <span className="text-l text-title">1,600+ partner organizations</span>{" "}
+          to submit recurring supply-network data through the platform.
+        </p>
+      ),
+    },
+    {
+      title: "Enter once, share many",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+      ),
+      text: (
+        <p className="text-l text-primary">
+          Partners submit their data once and share it with multiple customers,
+          while live usage telemetry helped us tailor guidance to their
+          expertise.
+        </p>
+      ),
+    },
+  ];
+
+  const impact_contentblock = (
+    <ContentBlock
+      size={size}
+      headline={<h3>Measurable impact across all three groups</h3>}
       content={
-        <img
-          class="main-content-container"
-          src={mvp_refinement_impr1}
-          alt={
-            "A subset of changes we applied to our partner organization dashboard to communicate the circular nature of the data collection process. The visualization shows the before and after versions of UI components, with an explanation what has changed. The first group addresses the missing information why data has to be entered again, which we added by replacing a linear progress bar with a visualization of the circular process, and added an explanation on demand why a certain data type is required again. The next example centeres around enabling users to edit already published data to provide data flexibly once it is available, and support them by providing information on what information is still missing per data set. Finally, the last improvement addresses the insufficient saliency of areas that require user action. Here we introduced a visual element to clearly highlight elements that require the user's attention, and enforced consistent placement of primary controls to support recognition."
-          }
-        />
+        <CardGroup items={impactCards} textAlign="left" maxPerRow="three" />
       }
     />
   );
 
   return (
     <>
-      {/* Hero */}
       <ProjectHero
         image={mvp_hero}
-        imageAlt="A visualization showing multiple mockups of the product."
+        imageAlt="Supply-Network Data Collection Platform showing customer and partner dashboards."
       />
+
       <CaseStudyOverview
         title={title}
         challenge={challenge}
@@ -582,61 +513,39 @@ const MVP = () => {
 
       <CaseStudyContent
         color="white"
-        section="Understand the stakeholders"
+        section="Discovery"
         content={[discovery_contentblock_1, discovery_contentblock_2]}
       />
 
       <CaseStudyContent
         color="grey-light"
-        section="Explore possible solutions"
+        section="Design & validation"
         content={[
           design_contentblock_1,
           design_contentblock_2,
           design_contentblock_3,
-          // design_contentblock_4,
         ]}
       />
 
       <CaseStudyContent
         color="white"
-        section="Outcome"
-        content={[delivery_contentblock_1, delivery_contentblock_2]}
+        section="Shipped product"
+        content={[delivery_contentblock]}
       />
 
       <CaseStudyContent
         color="grey-light"
-        section="Refinement"
-        content={[refinement_contentblock_1, refinement_contentblock_2]}
+        section="Post-launch iteration"
+        content={[refinement_contentblock]}
       />
 
       <CaseStudyContent
-        section="Reflection"
-        color="dark"
-        content={[
-          <ContentBlock
-            size={size}
-            headline={<h3>Three reasons why...</h3>}
-            text={
-              <p class="text-l text-light">
-                ... our solution successfully addresses the needs of all three
-                main stakeholders:
-              </p>
-            }
-            content={threeReasonsWhy.map((item) => (
-              <div class={"content-horizontal item-icons"}>
-                <img class="icon-medium" src={item.icon} alt={item.alt} />
-                {item.text}
-              </div>
-            ))}
-          />,
-        ]}
+        color="white"
+        section="Impact"
+        content={[impact_contentblock]}
       />
 
-      <NextProject
-        project="ClimatePartner YOU"
-        button="View case study"
-        link="/cp-you"
-      />
+      <NextProject />
     </>
   );
 };

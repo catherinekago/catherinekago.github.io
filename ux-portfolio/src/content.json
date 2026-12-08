@@ -57,13 +57,13 @@
                         {
                 "title": "ClimatePartner YOU",
                 "slug": "CPYou",
-                "description": "Designed a mobile-first carbon footprint experience through user interviews, iterative prototyping, and usability testing.",
+                "description": "Designed and launched a mobile-first responsive web calculator for personal carbon footprints through 30+ persona interviews and ~30 usability tests.",
                 "button": "View case study",
                 "link": "/cp-you",
-                "projectType": "Mobile app",
+                "projectType": "Web app",
                 "chips": [
                     "B2C",
-                    "Concept to prototype"
+                    "Mobile-first"
                 ],
                 "password": "alohomora"
             },

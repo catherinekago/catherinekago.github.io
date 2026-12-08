@@ -1,5 +1,4 @@
-import React from "react";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import "./../../style/style.scss";
 import "./../../components/case-study-components/CarouselProject.scss";
 
@@ -15,16 +14,12 @@ import you_potential_1 from "../../assets/images/CPYou/you_potential_1.png";
 import you_potential_2 from "../../assets/images/CPYou/you_potential_2.png";
 import you_potential_3 from "../../assets/images/CPYou/you_potential_3.png";
 
-import icon_diversity from "../../assets/icons/icon_diversity.svg";
-import icon_dashboard from "../../assets/icons/icon_dashboard.svg";
-import icon_definition from "../../assets/icons/icon_definition.svg";
-
 import ProjectHero from "../../components/project-components/ProjectHero";
 import CaseStudyDescription from "../../components/case-study-components/CaseStudyDescription";
 import CaseStudyOverview from "../../components/case-study-components/CaseStudyOverview";
 import ContentBlock from "../../components/case-study-components/ContentBlock";
 import CaseStudyContent from "../../components/case-study-components/CaseStudyContent";
-import CarouselProject from "../../components/case-study-components/CarouselProject";
+import CardGroup from "../../components/groups/CardGroup";
 
 const CPYou = () => {
   const size = useWindowSize();
@@ -33,41 +28,34 @@ const CPYou = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  // Hook
   function useWindowSize() {
-    // Initialize state with undefined width/height so server and client renders match
     const [windowSize, setWindowSize] = useState({
       width: undefined,
       height: undefined,
     });
     useEffect(() => {
-      // Handler to call on window resize
       function handleResize() {
-        // Set window width/height to state
         setWindowSize({
           width: window.innerWidth,
           height: window.innerHeight,
         });
       }
-      // Add event listener
       window.addEventListener("resize", handleResize);
-      // Call handler right away so state gets updated with initial window size
       handleResize();
-      // Remove event listener on cleanup
       return () => window.removeEventListener("resize", handleResize);
-    }, []); // Empty array ensures that effect is only run on mount
+    }, []);
     return windowSize;
   }
 
-  const roleText = ["Researcher, Designer (team of 2)"];
+  const roleText = ["UX Researcher & Designer (team of 2)"];
   const toolsText = ["Figma, Dovetail, Miro"];
-  const durationText = ["June 2020 - Dec 2021", "(19 mo. total)"];
+  const durationText = ["Jun 2020 – Dec 2021", "(19 months)"];
 
-  const title = "ClimatePartner You";
+  const title = "ClimatePartner YOU";
   const challenge =
-    "Engaging in climate action requires an understanding of the impact of one's lifestyle on the environment. Acquiring and applying this knowledge to to one’s individual lifestyle takes a significant amount of effort and time, and let's be honest: how much can I as an individual make a difference?";
+    "Engaging in climate action starts with understanding how everyday habits affect emissions. Yet existing calculators felt dense and discouraging, leaving people unsure how to estimate their footprint or whether individual choices actually matter.";
   const solution =
-    "The answer is: quite a lot. Which is why we created an online calculator to empower individuals to identify their carbon emissions. Our solution focuses on positivity, simplicity, and education to make climate action accessible and motivating to users regardless of their climate knowledge.";
+    "We researched, designed, and publicly launched a mobile-first responsive web calculator grounded in 30+ persona interviews and roughly 30 usability tests. By replacing exact technical inputs with approachable proxy estimations and motivating framing, it made climate action accessible across varying levels of prior knowledge (later sunset during a company restructuring and rebrand).";
   const description = (
     <CaseStudyDescription
       roleText={roleText}
@@ -80,27 +68,25 @@ const CPYou = () => {
     <ContentBlock
       size={size}
       alignment="horizontal"
+      headline={<h3>User interviews & six personas</h3>}
       text={
-        <p class="text-l primaryMain">
-          We interviewed
-          <span class="text-l text-title"> 30+ potential users</span> and
-          identified <span class="text-l text-title"> six personas</span> which
-          differed in their level of climate knowledge, motivation, and the
-          amount of time they were willing to spend to engage in climate action.
-          However, they shared a common need:{" "}
-          <span class="text-l text-title">
-            {" "}
-            to understand how their lifestyles contribute to climate change.
+        <p className="text-l primaryMain">
+          We interviewed{" "}
+          <span className="text-l text-title">30+ potential users</span> and
+          synthesized <span className="text-l text-title">six personas</span>{" "}
+          spanning different levels of climate knowledge, motivation, and
+          available time. Across every group, one shared need stood out:{" "}
+          <span className="text-l text-title">
+            understanding how everyday lifestyle choices contribute to emissions
           </span>
+          .
         </p>
       }
       content={
         <img
-          class="img-two-columns"
+          className="img-two-columns"
           src={you_personas}
-          alt={
-            "A visualization dispalying three cards on top of each other, each of them showing a portrait of a person and a box next to them stating their level of knowledge, motivation, and amount of time. This is an abstract visualization of the personas we created."
-          }
+          alt="Stacked abstract persona cards showing each user group's climate knowledge, motivation, and available time."
         />
       }
     />
@@ -110,141 +96,155 @@ const CPYou = () => {
     <ContentBlock
       size={size}
       alignment="vertical"
+      headline={<h3>Moving from guilt to motivating clarity</h3>}
       text={
-        <p class="text-l primaryMain">
-          Our target group highly valued peace of mind, a sense of community,
-          and credibility. And they were{" "}
-          <span class="text-l text-title">
-            struggling to believe that their contribution could have a
-            significant impact.
+        <p className="text-l primaryMain">
+          Participants valued peace of mind, community, and credibility, yet{" "}
+          <span className="text-l text-title">
+            doubted whether individual actions could make a meaningful
+            difference
+          </span>
+          . Moving away from doomsday framing, we shaped a{" "}
+          <span className="text-l text-title">
+            clear, playful, and empowering brand voice
           </span>{" "}
-          So we had to be clear, to be light, and to be humorous, to get away
-          from the doomsday-kinda-attitude{" "}
-          <span class="text-l text-title">
-            towards rewarding and motivating climate action.
-          </span>{" "}
-          Which is why we crafted a brand centered around{" "}
-          <span class="text-l text-title">
-            individuals, a playful spirit, and clarity,
-          </span>{" "}
-          all aimed at deeply connecting with our intended audience.
+          centered on approachable personal action.
         </p>
       }
       content={
         <img
-          class="main-content-container"
+          className="main-content-container"
           src={you_brand}
-          alt={
-            "A collage of the elements that we combined to create a bold, clear brand voice: quirky graphics, colorful patterns, provocative and fun statements, and bold, fresh colors to give the topic of climate action a refresher."
-          }
+          alt="Brand collage combining bold colors, playful geometric patterns, approachable graphics, and direct messaging."
         />
       }
-      imageDescription={
-        "A collage of the design elements we combined to create a bold, clear brand: guided by strong colors, playful patterns and visuals, and bold statements."
-      }
+      imageDescription="Brand system combining bold colors, playful patterns, and direct statements to reframe climate action."
     />
   );
+
   const featureContent = [
     {
-      title: <p class="text-l text-title primaryMain">Consider effort</p>,
+      title: <p className="text-l text-title primaryMain">Consider effort</p>,
+      desc: "Choose a 3-minute quick estimate or a 10-minute deep dive.",
       imgSource: you_feature_1,
-      alt: "A mockup showing a screen of our calculator where the user can choose between a fast calculation that takes 3min to complete, and a detailed calculation that takes 10min to complete.",
+      alt: "Calculator screen letting users choose between a 3-minute quick calculation and a 10-minute detailed calculation.",
     },
     {
-      title: <p class="text-l text-title primaryMain">Easy estimations</p>,
+      title: <p className="text-l text-title primaryMain">Easy estimations</p>,
+      desc: "Approximate habits with relatable cues instead of exact figures.",
       imgSource: you_feature_2,
-      alt: "A mockup showing a screen of our calculator where the user can enter information about their diet through estimations.",
+      alt: "Calculator screen allowing users to enter diet habits using simple visual estimations.",
     },
     {
-      title: <p class="text-l text-title primaryMain">Show impact</p>,
+      title: <p className="text-l text-title primaryMain">Show impact</p>,
+      desc: "Break total emissions down clearly by lifestyle category.",
       imgSource: you_feature_3,
-      alt: "A mockup showing a screen of our calculator where the user sees an overview of all their emissions and what category they belong to.",
+      alt: "Results overview breaking down a user's carbon footprint by lifestyle category.",
     },
     {
-      title: <p class="text-l text-title primaryMain">Educate</p>,
+      title: <p className="text-l text-title primaryMain">Educate</p>,
+      desc: "Put personal emissions in context against global averages.",
       imgSource: you_feature_4,
-      alt: "A mockup showing a screen of our calculator where the user learns about the difference between their own carbon footprint and the global carbon footprint.",
+      alt: "Comparison screen contrasting an individual's footprint with the global average.",
     },
   ];
 
   const featureItems = featureContent.map((item, index) => (
-    <div class={"project-carousel-item-container you-yellow"}>
+    <div key={index} className="project-carousel-item-container you-yellow">
       <div className="carousel-project-header">
         <div className="carousel-project-item-number you-red">
-          <p class="text-l text-title text-white">{index + 1}</p>
+          <p className="text-l text-title text-white">{index + 1}</p>
         </div>
         {item.title}
+        {item.desc && <p className="carousel-project-desc">{item.desc}</p>}
       </div>
-      <img class="carousel-project-image" src={item.imgSource} alt={item.alt} />
+      <img
+        className="carousel-project-image"
+        src={item.imgSource}
+        alt={item.alt}
+      />
     </div>
   ));
-
-  const responsive = {
-    0: { items: 1 },
-    600: { items: 2 },
-    900: { items: 3 },
-    1200: { items: 4 },
-  };
 
   const block_3 = (
     <ContentBlock
       size={size}
       alignment="vertical"
+      headline={<h3>Four key steps of the calculator flow</h3>}
       text={
-        <p class="text-l primaryMain">
-          With the brand in place, it was then time to explore how we can design
-          the footprint calculator itself to provide a{" "}
-          <span class="text-l text-title">
-            customizable, enjoyable, and motivating experience{" "}
+        <p className="text-l primaryMain">
+          Usability testing revealed two distinct needs: while informed, engaged
+          users wanted accurate, granular calculations, many others wanted to
+          act but had no clue about their exact figures. To serve both, we
+          paired a{" "}
+          <span className="text-l text-title">
+            3-minute vs. 10-minute effort choice
           </span>{" "}
-          to those who want to face the impact of their own lifestle. We focused
-          on <span class="text-l text-title">four key features</span> to meet
-          our users' needs:
+          with{" "}
+          <span className="text-l text-title">guided proxy estimations</span>{" "}
+          (such as apartment square meters and heating system type), shaping{" "}
+          <span className="text-l text-title">
+            four overarching steps of the calculator experience
+          </span>
+          :
         </p>
       }
-      content={<CarouselProject responsive={responsive} items={featureItems} />}
+      content={
+        <div className="project-feature-grid cols-4">{featureItems}</div>
+      }
     />
   );
 
   const potentialContent = [
     {
       title: (
-        <p class="text-l text-title primaryMain centered">
+        <p className="text-l text-title primaryMain centered">
           Individual <br /> reduction plans
         </p>
       ),
+      quote:
+        '"How would a specific lifestyle change impact my emissions? Where should I start?"',
       imgSource: you_potential_1,
-      alt: "A wireframe outlining how our solution could incoporate individual reduction plans where users could understand the impact of specific measures and choose those that fit their needs and goals best.",
+      alt: "Wireframe for personalized reduction plans letting users compare the impact of specific lifestyle measures.",
     },
     {
       title: (
-        <p class="text-l text-title primaryMain centered">
+        <p className="text-l text-title primaryMain centered">
           Handle <br /> unavoidable emissions
         </p>
       ),
+      quote:
+        '"What if I cannot reduce my emissions further, but want to take action?"',
       imgSource: you_potential_2,
-      alt: "A wireframe displaying how our calculator could be supplemented with handling unavoidable emissions. Users could inform themselves about the possibilities to invest in climate impact projects to balance out unavoidable emissions.",
+      alt: "Wireframe showing how users could explore climate impact projects to balance unavoidable emissions.",
     },
     {
       title: (
-        <p class="text-l text-title primaryMain centered">
+        <p className="text-l text-title primaryMain centered">
           Track <br /> your progress
         </p>
       ),
+      quote:
+        '"I want to track my progress and monitor how the actions I take impact my footprint in the long run."',
       imgSource: you_potential_3,
-      alt: "A wireframe depicting how a user could track their climate action over time by recording their emissions and employ reduction measures.",
+      alt: "Wireframe showing longitudinal progress tracking as users log emissions and reduction measures over time.",
     },
   ];
 
   const potentialItems = potentialContent.map((item, index) => (
-    <div class={"project-carousel-item-container"}>
+    <div key={index} className="project-carousel-item-container">
       <div className="carousel-project-header">
         <div className="carousel-project-item-number you-red">
-          <p class="text-l text-title text-white">{index + 1}</p>
+          <p className="text-l text-title text-white">{index + 1}</p>
         </div>
         {item.title}
+        {item.quote && <p className="carousel-project-quote">{item.quote}</p>}
       </div>
-      <img class="carousel-project-image" src={item.imgSource} alt={item.alt} />
+      <img
+        className="carousel-project-image"
+        src={item.imgSource}
+        alt={item.alt}
+      />
     </div>
   ));
 
@@ -252,84 +252,99 @@ const CPYou = () => {
     <ContentBlock
       size={size}
       alignment="vertical"
+      headline={<h3>Opportunities uncovered in usability testing</h3>}
       text={
-        <p class="text-l primaryMain">
-          Through the user tests conducted on our digital prototypes, we
-          revealed{" "}
-          <span class="text-l text-title">additional opportunities</span> to
-          empower our target audience to take climate action in ways that align
-          with their personal preferences, spike up their motivation and make
-          their contribution tangible:
+        <p className="text-l primaryMain">
+          Usability tests on our interactive prototypes surfaced{" "}
+          <span className="text-l text-title">
+            three high-value follow-up directions
+          </span>{" "}
+          to turn one-off footprint calculations into ongoing, tangible climate
+          action:
         </p>
       }
       content={
-        <CarouselProject responsive={responsive} items={potentialItems} />
+        <div className="project-feature-grid cols-3">{potentialItems}</div>
       }
     />
   );
 
-  const threeReasonsWhy = [
+  const contributionCards = [
     {
-      icon: icon_diversity,
-      alt: "An icon showing three individuals in front of a huge heart symbol.",
+      title: "60+ interviews & usability tests",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-light">
-          This project taught me{" "}
-          <span class="text-l text-title">
-            {" "}
-            the power and joy of talking to your users
-          </span>{" "}
-          . We collaborated with over 40 potential users over the course of this
-          project, helping us to incrementally refine our approach and spark
-          ideas for future, promising directions.
+        <p className="text-l text-primary">
+          Ran 30+ persona interviews and roughly 30 usability tests to validate
+          proxy-estimation flows, launch the calculator publicly, and shape
+          follow-up roadmap directions.
         </p>
       ),
     },
     {
-      icon: icon_dashboard,
-      alt: "An icon showing four rectangles of different dimensions arranged in a square.",
+      title: "Responsive design & handoff",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-light">
-          I discovered{" "}
-          <span class="text-l text-title">
-            my love for creating responsive design.
-          </span>{" "}
-          Within this project it was my responsibility to come up with the
-          responsive behavior of the designs to work on both mobile and desktop
-          devices. It brought me lots of joy defining the layouts, formalize the
-          components' behavior and document it for the dev handoff.
+        <p className="text-l text-primary">
+          Owned responsive mobile and desktop layouts, formalized component
+          behavior across breakpoints, and documented specifications for
+          engineering handoff.
         </p>
       ),
     },
     {
-      icon: icon_definition,
-      alt: "An icon displaying the letter 'A' within a box, indicating its selection.",
+      title: "Atomic Figma design system",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-light">
-          Speaking of formalizing component behavior: this project served as an{" "}
-          <span class="text-l text-title text-light">
-            introduction to design systems in Figma.
-          </span>{" "}
-          We created a standalone design system from scratch, defining the atoms
-          and building molecules and organisms upon them. It helped us to stay
-          consistent, have a component documentation for our developers, and
-          quickly implement a rebrand.{" "}
-          <span class="text-l text-title text-light">
-            systematically adapt our solution
-          </span>{" "}
-          to better match their level of expertise.
+        <p className="text-l text-primary">
+          Built a standalone design system from scratch (atoms, molecules, and
+          organisms) that streamlined developer documentation and enabled a
+          rapid rebrand.
         </p>
       ),
     },
   ];
 
+  const contributions_block = (
+    <ContentBlock
+      size={size}
+      headline={<h3>Research, responsive UI & design system ownership</h3>}
+      content={
+        <CardGroup
+          items={contributionCards}
+          textAlign="left"
+          maxPerRow="three"
+        />
+      }
+    />
+  );
+
   return (
     <>
-      {/* Hero */}
       <ProjectHero
         image={CPYouHero}
-        imageAlt="A visualization showing multiple mockups of the mobile version of the product."
+        imageAlt="ClimatePartner YOU mobile carbon footprint calculator screens."
       />
+
       <CaseStudyOverview
         title={title}
         challenge={challenge}
@@ -339,51 +354,35 @@ const CPYou = () => {
 
       <CaseStudyContent
         color="white"
-        section="Understand the target group"
+        section="Discovery"
         content={[block_1]}
       />
 
       <CaseStudyContent
-        color="white"
-        section="Establish the CP YOU brand"
+        color="grey-light"
+        section="Brand & tone"
         content={[block_2]}
       />
 
       <CaseStudyContent
         color="white"
-        section="Define key features"
+        section="Calculator experience"
         content={[block_3]}
       />
 
       <CaseStudyContent
-        color="white"
-        section="Reveal the potential"
+        color="grey-light"
+        section="Future opportunities"
         content={[block_4]}
       />
 
       <CaseStudyContent
-        section="Reflection"
-        color="dark"
-        content={[
-          <ContentBlock
-            size={size}
-            headline={<h3>Three reasons why...</h3>}
-            text={
-              <p class="text-l text-light">
-                ... this project was an incredible learning opportunity:
-              </p>
-            }
-            content={threeReasonsWhy.map((item) => (
-              <div class={"content-horizontal item-icons"}>
-                <img class="icon-medium" src={item.icon} alt={item.alt} />
-                {item.text}
-              </div>
-            ))}
-          />,
-        ]}
+        color="white"
+        section="Key contributions"
+        content={[contributions_block]}
       />
 
-      <NextProject project="SurvEye" button="View case study" link="/surveye" />
+      <NextProject />
     </>
   );
 };

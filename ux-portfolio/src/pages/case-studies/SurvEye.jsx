@@ -1,44 +1,24 @@
-import React from "react";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import "./../../style/style.scss";
 
 import CaseStudyDescription from "../../components/case-study-components/CaseStudyDescription";
 import SurvEyeHero from "../../assets/images/surveye_hero.png";
-
-import durationIcon from "../../assets/icons/schedule.svg";
 import surveyeTaskFlowHorizontal from "../../assets/images/surveye_task_flow_horizontal.svg";
-
-import voiceIcon from "../../assets/icons/voice.svg";
-import gazeIcon from "../../assets/icons/gaze.svg";
-import magnifierIcon from "../../assets/icons/magnifier.svg";
-import deblurIcon from "../../assets/icons/deblur.svg";
-import invisibleIcon from "../../assets/icons/invisible.svg";
-import feedbackIcon from "../../assets/icons/feedback.svg";
-import zoomIcon from "../../assets/icons/zoom.svg";
-import pauseIcon from "../../assets/icons/pause.svg";
-import pathIcon from "../../assets/icons/path.svg";
-import anchorIcon from "../../assets/icons/anchor.svg";
-import animationIcon from "../../assets/icons/animation.svg";
-import spaceIcon from "../../assets/icons/space.svg";
-import icon_interaction from "../../assets/icons/interaction.svg";
-import icon_inclusive from "../../assets/icons/inclusive.svg";
-import icon_diamond from "../../assets/icons/diamond.svg";
 
 import ProjectHero from "../../components/project-components/ProjectHero";
 import CaseStudyOverview from "../../components/case-study-components/CaseStudyOverview";
 import CaseStudyContent from "../../components/case-study-components/CaseStudyContent";
 import ContentBlock from "../../components/case-study-components/ContentBlock";
 import NextProject from "../../components/case-study-components/NextProject";
+import CardGroup from "../../components/groups/CardGroup";
 
 import surveyeIdeation from "../../assets/images/surveyeIdeation.jpg";
 import surveyeInteractionFlow from "../../assets/images/surveyeInteractionFlow.jpg";
-
-import mockup from "../../assets/images/mockup.png";
-
+import likert1Img from "../../assets/images/SurvEye/likert_1.png";
+import likert2Img from "../../assets/images/SurvEye/likert_2.png";
+import slider1Img from "../../assets/images/SurvEye/slider_1.png";
+import slider2Img from "../../assets/images/SurvEye/slider_2.png";
 import surveyeUserstudyFeedback from "../../assets/images/surveyeUserstudyFeedback.jpg";
-
-import CardGroup from "../../components/groups/CardGroup";
-import ItemGroup from "../../components/groups/ItemGroup";
 
 const SurvEye = () => {
   const size = useWindowSize();
@@ -47,41 +27,34 @@ const SurvEye = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  // Hook
   function useWindowSize() {
-    // Initialize state with undefined width/height so server and client renders match
     const [windowSize, setWindowSize] = useState({
       width: undefined,
       height: undefined,
     });
     useEffect(() => {
-      // Handler to call on window resize
       function handleResize() {
-        // Set window width/height to state
         setWindowSize({
           width: window.innerWidth,
           height: window.innerHeight,
         });
       }
-      // Add event listener
       window.addEventListener("resize", handleResize);
-      // Call handler right away so state gets updated with initial window size
       handleResize();
-      // Remove event listener on cleanup
       return () => window.removeEventListener("resize", handleResize);
-    }, []); // Empty array ensures that effect is only run on mount
+    }, []);
     return windowSize;
   }
 
-  const roleText = ["Researcher, Designer, Developer (solo)"];
-  const toolsText = ["Miro, Figma, Firebase, JavaScript"];
-  const durationText = ["June 2021 - Dec 2021", "(6 mo. total)"];
+  const roleText = ["UX Researcher, Designer & Developer (B.Sc. Thesis)"];
+  const toolsText = ["Miro, Figma, JavaScript, WebGazer, Firebase"];
+  const durationText = ["Jun 2021 – Dec 2021", "(6 months)"];
 
   const title = "SurvEye";
   const challenge =
-    "Individuals with manual impairments encounter formidable challenges when it comes to tasks requiring manual precision, like filling out paper-based and digital questionnaires. This leads to a substantial underrepresentation of manually impaired individuals in research and negatively affects their independence in handling paperwork.";
+    "Paper and digital questionnaires rely on manual precision, creating major barriers for people with motor impairments. Relying on a helper compromises answer anonymity, while going without assistance often excludes them from research altogether.";
   const solution =
-    "I conducted a thorough exploration of the design of gaze-based digital questionnaires. Through a user-centric process based on research, iterations, and user testing, I identified a set of guidelines for the development of gaze-based questionnaire design.";
+    "I designed and implemented four browser-based gaze questionnaire prototypes (Likert scales and sliders) and evaluated them across two studies: a 12-participant within-subjects benchmark (SUS, NASA-TLX, completion time) and a 4-participant study with adults with motor impairments, yielding six core design guidelines.";
   const description = (
     <CaseStudyDescription
       roleText={roleText}
@@ -90,100 +63,73 @@ const SurvEye = () => {
     />
   );
 
-  const alternativesCardContainer = (
-    <div class="main-content card-group">
-      <div class="card-container container-grey-light">
-        <div class="card-icon-text-container">
-          <img
-            class="icon-medium"
-            src={voiceIcon}
-            alt="An icon displaying voice"
-          />
-          <h3>Voice</h3>
-        </div>
-        <div class="card-content-container">
-          <p class="text-l" style={{ color: "#252b33" }}>
-            {" "}
-            <span class="text-title">independent ✓</span>
-          </p>
-          <p
-            style={{
-              color: "#9A9A9A",
-              opacity: "50%",
-              textDecoration: "line-through",
-            }}
-            class="text-l"
-          >
-            <span class="text-title">anonymous</span>
-          </p>
-        </div>
-      </div>
-
-      <div class="card-container container-grey-light">
-        <div class="card-icon-text-container">
-          <img
-            class="icon-medium"
-            src={gazeIcon}
-            alt="An icon showing an eye"
-          />
-          <h3>Gaze</h3>
-        </div>
-        <div class="card-content-container">
-          <p class="text-l" style={{ color: "#252b33" }}>
-            <span class="text-title">independent ✓</span>
-          </p>
-          <p class="text-l" style={{ color: "#252b33" }}>
-            <span class="text-title">anonymous ✓</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-
-  const listIemsRequirements = [
+  const requirementCards = [
     {
-      icon: (
-        <img
-          class="icon-small"
-          src={magnifierIcon}
-          alt="An icon showing a magnification glass"
-        />
+      title: "Allow for initial inspection",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
       ),
-      headline: "Allow for initial inspection",
-      text: "In gaze-based interaction, the eyes are used for both inspecting and selecting elements, which may lead to unintentional selection. Therefore, it is important to enable users to inspect their options before making a selection.",
+      text: (
+        <p className="text-l text-primary">
+          Because the eyes both inspect and select elements (the Midas touch
+          problem), users must be able to read options before triggering a
+          selection.
+        </p>
+      ),
     },
     {
-      icon: (
-        <img
-          class="icon-small"
-          src={deblurIcon}
-          alt="An icon showing a deblur effect, where a round shape is half pixelated, and half sharp"
-        />
+      title: "Account for varying accuracy",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="4" />
+          <line x1="12" y1="2" x2="12" y2="5" />
+          <line x1="12" y1="19" x2="12" y2="22" />
+          <line x1="2" y1="12" x2="5" y2="12" />
+          <line x1="19" y1="12" x2="22" y2="12" />
+        </svg>
       ),
-      headline: "Consider varying accuracy",
-      text: "Maximize the size of interaction elements to ensure successful selection, and, additionally, identify the minimal sufficient size based on the eye-tracking technology's accuracy.",
+      text: (
+        <p className="text-l text-primary">
+          Webcam eye trackers vary in spatial accuracy across users and screen
+          regions, so interactive targets need generous minimum sizes.
+        </p>
+      ),
     },
     {
-      icon: (
-        <img
-          class="icon-small"
-          src={invisibleIcon}
-          alt="An icon showing an eye that is crossed out with a line"
-        />
+      title: "Stay robust against blinking",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+          <line x1="1" y1="1" x2="23" y2="23" />
+        </svg>
       ),
-      headline: "Ensure robustness against blinking",
-      text: "Blinking is a natural behavior that humans can only control to a certain extend. By setting the bottom border of interaction elements equal to the bottom border of the screen, you can ensure that blinking will not interrupt interaction that requires gaze fixation.",
+      text: (
+        <p className="text-l text-primary">
+          Natural blinks briefly drop gaze estimates downward. Anchoring
+          selection targets to the lower screen border keeps blinking from
+          interrupting dwell input.
+        </p>
+      ),
     },
     {
-      icon: (
-        <img
-          class="icon-small"
-          src={feedbackIcon}
-          alt="An icon showing a speech bubble with a star inside"
-        />
+      title: "Provide clear visual feedback",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
       ),
-      headline: "Provide visual feedback",
-      text: "Support the user by indicating where the system estimates their gaze at, which interaction elements are currently being affected by the gaze, and how long the user has to remain fixating on an element in order to select it.",
+      text: (
+        <p className="text-l text-primary">
+          Show users where the system estimates their gaze, which element is
+          currently targeted, and how long a fixation takes to confirm a choice.
+        </p>
+      ),
     },
   ];
 
@@ -192,20 +138,17 @@ const SurvEye = () => {
       size={size}
       headline={<h3>Understanding the problem</h3>}
       text={
-        <p class="text-l primaryMain">
-          I embarked on my journey by digging into the underlying reasons behind
-          the inaccessibility of questionnaires for individuals with manual
-          impairments and aggregated my insights{" "}
-          <span class="text-l text-title">into a task flow</span>:
+        <p className="text-l primaryMain">
+          To map where standard questionnaires break down for people with manual
+          impairments, I analyzed the completion workflow and synthesized the
+          barriers into a <span className="text-l text-title">task flow</span>:
         </p>
       }
       content={
         <img
-          class="main-content-container"
+          className="main-content-container"
           src={surveyeTaskFlowHorizontal}
-          alt={
-            "Task flow for SurvEye: manually impaired user participates in research, has to fill out a paper-based or digital prototype. If there is assistance available, user might provide biased answers. Without assistance the user fails to fill out the questionnaire. Either way, current questionnaire design leads to an underrepresentation of manually impaired users in research."
-          }
+          alt="Task flow for SurvEye: manually impaired user participates in research and must complete a questionnaire. With assistance, answers may be biased; without assistance, completion fails. Either path leads to underrepresentation in research."
         />
       }
     />
@@ -215,14 +158,22 @@ const SurvEye = () => {
     <ContentBlock
       size={size}
       text={
-        <p class="text-l primaryMain">
-          The task flow helped me to define the{" "}
-          <span class="text-l text-title">goal</span> of my solution: Enable
-          manually impaired individuals to{" "}
-          <span class="text-l text-title"> independently </span>
-          and <span class="text-l text-title">anonymously </span>
-          fill out questionnaires.
-        </p>
+        <>
+          <p className="text-l primaryMain">
+            The task flow crystallized the{" "}
+            <span className="text-l text-title">design goal</span>: enable
+            people with manual impairments to complete questionnaires both{" "}
+            <span className="text-l text-title">independently</span> and{" "}
+            <span className="text-l text-title">anonymously</span>. Target-group
+            participants later echoed this exact privacy barrier:
+          </p>
+          <blockquote className="case-pullquote">
+            "When I am at the doctor's office, my assistants read the medical
+            questionnaire to me and then I answer them verbally. I don't like it
+            when everyone can hear what I say."
+            <cite>Participant with cerebral palsy, Study 2</cite>
+          </blockquote>
+        </>
       }
     />
   );
@@ -232,25 +183,19 @@ const SurvEye = () => {
       size={size}
       headline={<h3>Exploring the solution space</h3>}
       text={
-        <p class="text-l primaryMain">
-          What
-          <span class="text-l text-title"> alternatives to manual input </span>
-          are there? With gaze identified as a suitable alternative input, I
-          proceeded by gathering insights from existing research on how to
-          design gaze interfaces and{" "}
-          <span class="text-title">
-            aggregated them into requirements for my subsequent design
-            exploration
-          </span>
-          .
+        <p className="text-l primaryMain">
+          Among hands-free input modalities, voice supports independence but
+          breaks anonymity in shared or assisted settings, whereas{" "}
+          <span className="text-l text-title">gaze preserves both</span>. I
+          reviewed prior literature on gaze-based interfaces and distilled four
+          core requirements to guide the design exploration:
         </p>
       }
       content={
-        <ItemGroup
-          type="underline"
-          size="small"
-          expandable={true}
-          items={listIemsRequirements}
+        <CardGroup
+          items={requirementCards}
+          maxPerRow="two"
+          textAlign="left"
         />
       }
     />
@@ -261,21 +206,19 @@ const SurvEye = () => {
       size={size}
       headline={<h3>Designing for gaze</h3>}
       text={
-        <p class="text-l primaryMain">
-          With the requirements in mind, I explored different{" "}
-          <span class="text-l text-title">gaze-based interface designs</span>{" "}
-          for likert items covering either a discrete or a continuous scale.
-          Together with my supervisor I evaluated the designs and selected the
-          four designs variants with the biggest potential.
+        <p className="text-l primaryMain">
+          Guided by these requirements, I sketched{" "}
+          <span className="text-l text-title">gaze-based interface concepts</span>{" "}
+          for Likert items covering both discrete scales and continuous sliders.
+          Together with my thesis supervisor, I evaluated the trade-offs and
+          selected the four design variants with the highest potential.
         </p>
       }
       content={
         <img
-          class="main-content-container"
+          className="main-content-container"
           src={surveyeIdeation}
-          alt={
-            "Screenshot of the ideation workspace, showing different sketches for gaze-based interface design."
-          }
+          alt="Miro ideation workspace showing sketches and variations for discrete and continuous gaze-based questionnaire controls."
         />
       }
     />
@@ -285,94 +228,49 @@ const SurvEye = () => {
     <ContentBlock
       size={size}
       text={
-        <p class="text-l primaryMain">
-          I then continued with an exploration of the possible{" "}
-          <span class="text-l text-title">states and transitions</span>, as well
-          as how to best provide{" "}
-          <span class="text-l text-title">visual feedback</span> to the user.
-          The <span class="text-l text-title">interaction flow</span> below
-          showcases the outcome of my exploration for one of the design
-          variants.
+        <p className="text-l primaryMain">
+          Next, I mapped the{" "}
+          <span className="text-l text-title">states, transitions, and visual feedback</span>{" "}
+          for each selected concept. The{" "}
+          <span className="text-l text-title">interaction flow</span> below
+          illustrates how gaze dwell, confirmation, and revision behave in one
+          of the discrete variants.
         </p>
       }
       content={
         <img
-          class="main-content-container"
+          className="main-content-container"
           src={surveyeInteractionFlow}
-          alt={
-            "Screenshot of the the interaction flow of one of the four selected variants, depitcting states and transitions and feedback provided to the user."
-          }
+          alt="State-transition interaction flow for one of the four selected variants, depicting dwell states, transitions, and visual feedback."
         />
       }
     />
   );
 
-  const cardGroupItemsOutcome = [
+  const prototypeVariants = [
     {
-      icon: magnifierIcon,
-      text: (
-        <p class="text-l">
-          Provide a gaze-insensitive{" "}
-          <span class="text-l text-title">inspection area</span>
-        </p>
-      ),
+      name: "Likert 1",
+      desc: "Seven full-column discrete targets combining label and dwell area.",
+      img: likert1Img,
+      alt: "Likert 1 prototype: seven vertical gaze-sensitive columns spanning the lower half of the screen.",
     },
     {
-      icon: zoomIcon,
-      text: (
-        <p class="text-l">
-          Minimize required <span class="text-l text-title">saccades</span>
-        </p>
-      ),
+      name: "Likert 2",
+      desc: "Gaze-insensitive inspection row linked visually to large selection circles.",
+      img: likert2Img,
+      alt: "Likert 2 prototype: top gaze-insensitive inspection row connected by lines to seven large circular gaze targets below.",
     },
     {
-      icon: durationIcon,
-      text: (
-        <p class="text-l">
-          Acknowledge time for <span class="text-l text-title">inspection</span>
-        </p>
-      ),
+      name: "Slider 1",
+      desc: "Continuous slider steered by fixating left or right of the current handle.",
+      img: slider1Img,
+      alt: "Slider 1 prototype: top inspection slider paired with a lower gaze-sensitive area that moves the handle toward the user's fixation.",
     },
     {
-      icon: pauseIcon,
-      text: (
-        <p class="text-l">
-          Avoid prolonged <span class="text-l text-title">gaze fixations</span>
-        </p>
-      ),
-    },
-    {
-      icon: pathIcon,
-      text: (
-        <p class="text-l">
-          Exploit <span class="text-l text-title">object-based attention</span>
-        </p>
-      ),
-    },
-    {
-      icon: anchorIcon,
-      text: (
-        <p class="text-l">
-          Provide <span class="text-l text-title">visual anchors</span>
-        </p>
-      ),
-    },
-    {
-      icon: animationIcon,
-      text: (
-        <p class="text-l">
-          Avoid unnecessary <span class="text-l text-title">movement</span>
-        </p>
-      ),
-    },
-    {
-      icon: spaceIcon,
-      text: (
-        <p class="text-l">
-          Consider target sizes and{" "}
-          <span class="text-l text-title">visual spacings</span>
-        </p>
-      ),
+      name: "Slider 2",
+      desc: "Split left/right directional controls with a lower screen border stop zone.",
+      img: slider2Img,
+      alt: "Slider 2 prototype: two wide left and right directional buttons controlling a slider with a lower stop zone.",
     },
   ];
 
@@ -381,137 +279,217 @@ const SurvEye = () => {
       size={size}
       headline={<h3>A gaze-based web application</h3>}
       text={
-        <p class="text-l primaryMain">
-          I translated my designs into{" "}
+        <p className="text-l primaryMain">
+          I implemented all four variants (800 ms dwell selection) as a{" "}
           <a
-            class="inline-link text-l inverted"
+            className="inline-prose-link"
             target="_blank"
             href="https://github.com/catherinekago/surv-eye"
             rel="noreferrer"
           >
-            concrete interface implementations
+            browser-based web prototype
           </a>{" "}
-          and set up data collection algorithms in the background to collect
-          quantitative data during my user testings. To capture gaze input in
-          real-time I used the eye-tracking library{" "}
+          with Firebase telemetry logging task completion time, slider error,
+          and gaze coordinates. For real-time webcam tracking, I integrated{" "}
           <a
-            class="inline-link text-l"
+            className="inline-prose-link"
             target="_blank"
             href="https://webgazer.cs.brown.edu/"
             rel="noreferrer"
           >
-            Webgazer
+            WebGazer.js
           </a>{" "}
-          and adjusted the library to better suit my use case.
+          and added an 8-point smoothing filter to stabilize noisy cursor
+          predictions.
         </p>
       }
       content={
-        <img
-          class="main-content-container"
-          src={mockup}
-          alt={
-            "A mockup of the four interface designs. The first one shows a design where the likert scale is divided into seven blocks that cover about half of the screen's height. Once the user's gaze is identified to touch one of the blocks, the selection process begins. For the second one, the likert scale is displayed two times: first in a gaze-insensitive inspection area, and also within a gaze-sensitive interaction area. The user can inspect the question and the corresponding options, and then follow a line connecting the option they want to chose to the corresponding interaction element. The third one shows an interface for a slider component. Within a gaze insensitive inspection area, the user can see the question as well as the slider and its current knob position. Beneath, there is another slider displayed, where the user can look ath the left and right side of the knob to move the knob towards their gaze position. The fourth mockup also depicts a slider interface. Here the user has two buttons spanning 50% of the screen width each, whcih the user can select to control the slider component underneath. Once the user is satisfied, they can drop their gaze to the lower screen border which triggers the knob movement to stop."
-          }
-        />
+        <div className="case-quad-panels">
+          {prototypeVariants.map((variant) => (
+            <figure key={variant.name} className="case-tri-panel">
+              <div className="case-tri-label">
+                <strong>{variant.name}</strong>
+                <span>{variant.desc}</span>
+              </div>
+              <img src={variant.img} alt={variant.alt} />
+            </figure>
+          ))}
+        </div>
       }
     />
   );
 
-  const evaluation_contentblock_1 = (
-    <ContentBlock
-      size={size}
-      headline={<h3>Collecting feedback</h3>}
-      text={
-        <p class="text-l primaryMain">
-          I tested my designs with{" "}
-          <span class="text-l text-title">16 individuals.</span> During my study
-          I collected quantiative and qualitative feedback. I transferred my
-          transcripts to a Miro board and{" "}
-          <span class="text-l text-title">
-            categorized the qualitative feedback
-          </span>{" "}
-          as “positive feedback”, “negative feedback”, and “requests and
-          observations”, and clustered the feedback according to recurring
-          themes.
-        </p>
-      }
-      content={
-        <img
-          class="main-content-container"
-          src={surveyeUserstudyFeedback}
-          alt={
-            "Screenshot of the ideation user feedback workspace, showing digital sticky notes categorized and further clustered by common themes."
-          }
-        />
-      }
-    />
-  );
-
-  const evaluation_contentblock_2 = (
-    <ContentBlock
-      size={size}
-      headline={<h3>Making sense of it</h3>}
-      text={
-        <p class="text-l primaryMain">
-          Based on the insights of the user testing, I was able to derive{" "}
-          <span class="text-l text-title">eight recommendations</span> for the
-          design of gaze-based interfaces for manually impaired individuals:
-        </p>
-      }
-      content={
-        <CardGroup
-          items={cardGroupItemsOutcome}
-          maxPerRow="four"
-          textAlign="center"
-        />
-      }
-    />
-  );
-
-  const threeReasonsWhy = [
+  const studyOutcomeCards = [
     {
-      icon: icon_interaction,
-      alt: "An icon displaying a person standing in front of a interaction area in the shape of a whiteboard",
+      title: "Study 1: Controlled benchmark (N = 12)",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+      ),
       text: (
-        <p class="text-l text-light">
-          Firstly, it presented me with an exciting challenge of{" "}
-          <span class="text-l text-title text-light">
-            truly understanding how humans interact
-          </span>{" "}
-          with digital interfaces in the context of gaze-based design.
+        <p className="text-l text-primary">
+          Twelve manually unrestricted participants compared all four variants.
+          Statistical analysis (repeated-measures ANOVA and Friedman tests)
+          showed <span className="text-l text-title">Likert 2</span>{" "}
+          significantly outperformed the continuous sliders on usability,
+          workload, and speed.
         </p>
       ),
     },
     {
-      icon: icon_inclusive,
-      alt: "An icon displaying three persons with a heart symbol in front of them.",
-      text: (
-        <p class="text-l text-light">
-          Secondly, working on something that{" "}
-          <span class="text-l text-title text-light">
-            contributes towards shaping a more accessible and inclusive digital
-            world{" "}
-          </span>{" "}
-          was incredibly fulfilling.
-        </p>
+      title: "Study 2: Target-group evaluation (N = 4)",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
       ),
-    },
-    {
-      icon: icon_diamond,
-      alt: "An icon displaying a diamond.",
       text: (
-        <p class="text-l text-light">
-          Lastly, this project provided me with the opportunity{" "}
-          <span class="text-l text-title text-light">
-            to see a project through from the research and design stages to the
-            implementation and evaluation phases.
-          </span>{" "}
-          This comprehensive experience has left me feeling excited, proud, and
-          genuinely confident in the value of my work.
+        <p className="text-l text-primary">
+          Four adults with motor impairments (via Pfennigparade and MFZ Giesing)
+          tested the same prototypes. Two completed all conditions and validated
+          Likert 2's flow; two ended early due to fatigue and webcam sensitivity
+          to head movement, surfacing a clear hardware boundary.
         </p>
       ),
     },
   ];
+
+  const evaluation_contentblock_1 = (
+    <ContentBlock
+      size={size}
+      headline={<h3>Two-stage mixed-methods evaluation</h3>}
+      text={
+        <>
+          <p className="text-l primaryMain">
+            Both studies followed the same{" "}
+            <span className="text-l text-title">
+              within-subjects Latin-square protocol
+            </span>
+            , measuring usability (SUS), workload (NASA-TLX), and task
+            completion time alongside qualitative interviews clustered into six
+            recurring themes.
+          </p>
+          <CardGroup
+            items={studyOutcomeCards}
+            maxPerRow="two"
+            textAlign="left"
+          />
+        </>
+      }
+      content={
+        <>
+          <img
+            className="main-content-container"
+            src={surveyeUserstudyFeedback}
+            alt="Miro affinity board categorizing qualitative user-study feedback across the four SurvEye variants by recurring usability themes."
+          />
+          <p className="text-comment">
+            Qualitative affinity clustering across all four variants, grouping
+            positive feedback, friction points, and user requests into six core
+            usability themes.
+          </p>
+        </>
+      }
+    />
+  );
+
+  const guidelines = [
+    {
+      num: "01",
+      title: "Separate inspection from selection",
+      desc: "Provide a gaze-insensitive reading area and time before input triggers.",
+    },
+    {
+      num: "02",
+      title: "Minimize saccades",
+      desc: "Keep labels close to targets to reduce back-and-forth eye strain.",
+    },
+    {
+      num: "03",
+      title: "Keep fixations short",
+      desc: "Avoid prolonged dwell times that cause dry eyes and fatigue.",
+    },
+    {
+      num: "04",
+      title: "Guide gaze with visual anchors",
+      desc: "Connect labels to targets and offer stable focal points.",
+    },
+    {
+      num: "05",
+      title: "Avoid unnecessary movement",
+      desc: "Limit shifting controls that pull involuntary gaze away.",
+    },
+    {
+      num: "06",
+      title: "Balance target size and spacing",
+      desc: "Size and space hit areas to absorb webcam tracking noise.",
+    },
+  ];
+
+  const evaluation_contentblock_2 = (
+    <ContentBlock
+      size={size}
+      headline={<h3>Six design guidelines for gaze questionnaires</h3>}
+      text={
+        <>
+          <p className="text-l primaryMain">
+            Synthesizing the quantitative benchmarks, target-group observations,
+            and six qualitative themes yielded{" "}
+            <span className="text-l text-title">six core design guidelines</span>{" "}
+            for gaze-based questionnaires:
+          </p>
+          <ol className="case-guidelines-grid">
+            {guidelines.map((g) => (
+              <li key={g.num} className="case-guideline-item">
+                <span className="case-guideline-num">{g.num}</span>
+                <div className="case-guideline-body">
+                  <strong>{g.title}</strong>
+                  <span>{g.desc}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      }
+    />
+  );
+
+  const outcome_block = (
+    <div className="case-callout-card">
+      <div className="case-callout-header">
+        <div className="case-callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+        </div>
+        <h3>Open-source WebGazer prototype & B.Sc. thesis</h3>
+      </div>
+      <p className="text-l primaryMain">
+        Taking SurvEye end to end from problem framing and gaze-interaction
+        prototyping to a 16-participant empirical evaluation laid the foundation
+        for my later research on eye tracking, accessibility, and
+        gaze-adaptive interfaces. The full JavaScript and WebGazer prototype is
+        publicly available on GitHub.
+      </p>
+      <div className="case-callout-links">
+        <a
+          className="outlink"
+          href="https://github.com/catherinekago/surv-eye"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View code on GitHub <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  );
 
   return (
     <>
@@ -520,7 +498,6 @@ const SurvEye = () => {
         imageAlt="SurvEye gaze-based questionnaire interface prototype."
       />
 
-      {/* Hero */}
       <CaseStudyOverview
         title={title}
         challenge={challenge}
@@ -528,15 +505,11 @@ const SurvEye = () => {
         description={description}
       />
 
-      {/* Setting the scene */}
-
       <CaseStudyContent
         color="white"
         section="Discovery"
         content={[discovery_contentblock_1, discovery_contentblock_2]}
       />
-
-      {/* Design */}
 
       <CaseStudyContent
         color="grey-light"
@@ -548,49 +521,25 @@ const SurvEye = () => {
         ]}
       />
 
-      {/* Implementation */}
-
       <CaseStudyContent
         color="white"
-        section="Prototypical Implementation"
+        section="Prototype"
         content={[implementation_contentblock_1]}
       />
 
-      {/* User study */}
-
       <CaseStudyContent
-        section="Evaluation"
         color="grey-light"
-        content={[evaluation_contentblock_1, evaluation_contentblock_2]}
+        section="Evaluation"
+        content={[evaluation_contentblock_1]}
       />
 
       <CaseStudyContent
-        section="Reflection"
-        color="dark"
-        content={[
-          <ContentBlock
-            size={size}
-            headline={<h3>Three reasons why...</h3>}
-            text={
-              <p class="text-l text-light">
-                ... I absolutely loved working on this project:
-              </p>
-            }
-            content={threeReasonsWhy.map((item) => (
-              <div class={"content-horizontal item-icons"}>
-                <img class="icon-medium" src={item.icon} alt={item.alt} />
-                {item.text}
-              </div>
-            ))}
-          />,
-        ]}
+        color="white"
+        section="Outcomes"
+        content={[evaluation_contentblock_2, outcome_block]}
       />
 
-      <NextProject
-        project="Accessible Eye Contact in VR Interviews"
-        button="View case study"
-        link="/gaze-visual-impairment"
-      />
+      <NextProject />
     </>
   );
 };

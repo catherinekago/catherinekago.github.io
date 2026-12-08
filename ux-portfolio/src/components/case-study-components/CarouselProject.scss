@@ -32,6 +32,93 @@
   }
 }
 
+.project-feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+
+  &.cols-4 {
+    @media (min-width: $screen-s-min) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &.cols-3 {
+    @media (min-width: $screen-m-min) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .project-carousel-item-container {
+    border-radius: 12px;
+    padding: 24px 18px 20px;
+    gap: 20px;
+    height: 100% !important;
+    box-sizing: border-box;
+    justify-content: space-between;
+    background-color: $white;
+    box-shadow: $boxShadow;
+
+    &.you-yellow {
+      background-color: #ffd850;
+      box-shadow: none;
+    }
+  }
+
+  .carousel-project-header {
+    gap: 12px;
+
+    p {
+      margin: 0;
+      text-align: center;
+    }
+
+    .carousel-project-quote {
+      font-family: "Poppins";
+      font-size: 14px !important;
+      font-style: italic;
+      line-height: 1.5;
+      color: #525860 !important;
+      margin: 0;
+      text-align: center;
+    }
+
+    .carousel-project-desc {
+      font-family: "Poppins";
+      font-size: 13.5px !important;
+      font-weight: 400;
+      line-height: 1.45;
+      color: rgba($primaryMain, 0.85) !important;
+      margin: 0;
+      text-align: center;
+    }
+  }
+
+  .carousel-project-item-number {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    p {
+      margin: 0;
+      font-size: 15px !important;
+      line-height: 1 !important;
+    }
+  }
+
+  .carousel-project-image {
+    width: 100% !important;
+    max-width: 210px;
+    height: auto;
+    display: block;
+  }
+}
+
 .project-carousel-item-container {
   margin-left: 0px;
   margin-right: 0px;

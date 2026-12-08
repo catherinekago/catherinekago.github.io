@@ -1,8 +1,8 @@
 @import "../style/style.scss";
 
 .contact-banner {
-  padding-top: 40px !important;
-  padding-bottom: 40px !important;
+  padding-top: 28px !important;
+  padding-bottom: 28px !important;
 
   .contact-banner-inner {
     flex-direction: column;
@@ -51,6 +51,20 @@
     line-height: 1.5;
     color: $textLight !important;
     margin: 0;
+  }
+
+  a.contact-banner-legal {
+    font-family: "Poppins" !important;
+    font-size: 14px !important;
+    color: $textLight !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 150ms ease;
+
+    &:hover {
+      color: #e88aa9 !important;
+      opacity: 1 !important;
+    }
   }
 
   .contact-banner-actions {

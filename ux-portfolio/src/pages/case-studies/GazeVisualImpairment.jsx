@@ -1,36 +1,27 @@
-import React from "react";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import "./../../style/style.scss";
 
 import CaseStudyDescription from "../../components/case-study-components/CaseStudyDescription";
-import GazeHero from "../../assets/images/GazeVisualImpairment/gaze_hero.png";
-
-import durationIcon from "../../assets/icons/schedule.svg";
-import magnifierIcon from "../../assets/icons/magnifier.svg";
-import deblurIcon from "../../assets/icons/deblur.svg";
-import invisibleIcon from "../../assets/icons/invisible.svg";
-
-import importantIcon from "../../assets/icons/release_alert_FILL0_wght400_GRAD0_opsz24.svg";
-import stressIcon from "../../assets/icons/pulse_alert_FILL0_wght400_GRAD0_opsz24.svg";
-import tiredIcon from "../../assets/icons/sentiment_worried_FILL0_wght400_GRAD0_opsz24.svg";
-import icon_diamond from "../../assets/icons/diamond_FILL0_wght400_GRAD0_opsz24.svg";
-
+import ah2026Hero from "../../assets/images/GazeVisualImpairment/gaze_hero.png";
 import ProjectHero from "../../components/project-components/ProjectHero";
 import CaseStudyOverview from "../../components/case-study-components/CaseStudyOverview";
 import CaseStudyContent from "../../components/case-study-components/CaseStudyContent";
 import ContentBlock from "../../components/case-study-components/ContentBlock";
 import NextProject from "../../components/case-study-components/NextProject";
+import CardGroup from "../../components/groups/CardGroup";
 
 import gazeQuestions from "../../assets/images/GazeVisualImpairment/gaze-questions.png";
 import gazeSecondaryResearch from "../../assets/images/GazeVisualImpairment/gaze-secondary-research.png";
 import gazeHighlights from "../../assets/images/GazeVisualImpairment/gaze-highlights.png";
-
-import mockup from "../../assets/images/mockup.png";
-
-import surveyeUserstudyFeedback from "../../assets/images/surveyeUserstudyFeedback.jpg";
-
-import CardGroup from "../../components/groups/CardGroup";
-import ItemGroup from "../../components/groups/ItemGroup";
+import vrEyes from "../../assets/images/GazeVisualImpairment/vr_eyes.png";
+import vrHalo from "../../assets/images/GazeVisualImpairment/vr_halo.png";
+import vrFrame from "../../assets/images/GazeVisualImpairment/vr_frame.png";
+import vrCalSize1 from "../../assets/images/GazeVisualImpairment/vr_cal_size_1.png";
+import vrCalSize2 from "../../assets/images/GazeVisualImpairment/vr_cal_size_2.png";
+import vrCalOpacity1 from "../../assets/images/GazeVisualImpairment/vr_cal_opacity_1.png";
+import vrCalOpacity2 from "../../assets/images/GazeVisualImpairment/vr_cal_opacity_2.png";
+import vrCalColor1 from "../../assets/images/GazeVisualImpairment/vr_cal_color_1.png";
+import vrCalColor2 from "../../assets/images/GazeVisualImpairment/vr_cal_color_2.png";
 
 const GazeVisualImpairment = () => {
   const size = useWindowSize();
@@ -39,41 +30,34 @@ const GazeVisualImpairment = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  // Hook
   function useWindowSize() {
-    // Initialize state with undefined width/height so server and client renders match
     const [windowSize, setWindowSize] = useState({
       width: undefined,
       height: undefined,
     });
     useEffect(() => {
-      // Handler to call on window resize
       function handleResize() {
-        // Set window width/height to state
         setWindowSize({
           width: window.innerWidth,
           height: window.innerHeight,
         });
       }
-      // Add event listener
       window.addEventListener("resize", handleResize);
-      // Call handler right away so state gets updated with initial window size
       handleResize();
-      // Remove event listener on cleanup
       return () => window.removeEventListener("resize", handleResize);
-    }, []); // Empty array ensures that effect is only run on mount
+    }, []);
     return windowSize;
   }
 
-  const roleText = ["Researcher, Designer, Developer (solo)"];
+  const roleText = ["UX Researcher, Designer & VR Developer (Master's thesis)"];
   const toolsText = ["Condens, Miro, Unity"];
-  const durationText = ["July 2023 - Dec 2023", "(6 mo. total)"];
+  const durationText = ["Jul 2023 – Dec 2023 (6 mo.)"];
 
-  const title = "Gaze and Visual Impairment";
+  const title = "Accessible Eye Contact in VR Interviews";
   const challenge =
-    "Visually impaired individuals face unique challenges in perceiving and expressing gaze, which becomes particularly daunting given the major role it plays as a subconscious channel of communication for sighted individuals. Gaze serves as a powerful nonverbal tool to convey information and make judgments about a person's emotions, attitude, and personality. The inaccessibility of gaze behavior can greatly influence the prospects of visually impaired candidates, underscoring the importance of fostering equal opportunities for all job applicants.";
+    "Sighted interviewers rely heavily on subconscious eye contact to judge attention, confidence, and rapport. For visually impaired job candidates, both perceiving an interviewer's gaze and expressing eye contact back are largely inaccessible, adding cognitive load in high-stakes interviews.";
   const solution =
-    "Within six months, I completed a full design thinking cycle: interviewing 8 visually impaired job candidates, ideating accessible visual gaze cues, building a VR interview prototype in Unity, and piloting three cue concepts with 4 participants. This work later informed a co-authored full paper published at ACM Augmented Humans (AHs) 2026, awarded Best Paper Honorable Mention.";
+    "Over six months, I ran secondary research, conducted 8 remote interviews with visually impaired job candidates, designed three customizable visual gaze cues (EYES, HALO, FRAME) in a Unity VR interview prototype, and piloted them with 4 participants. This work derived 6 design guidelines and informed a co-authored full paper at ACM Augmented Humans (AHs) 2026 (Best Paper Honorable Mention).";
   const description = (
     <CaseStudyDescription
       roleText={roleText}
@@ -85,34 +69,25 @@ const GazeVisualImpairment = () => {
   const discovery_contentblock_1 = (
     <ContentBlock
       size={size}
-      headline={<h3>What is already out there?</h3>}
+      headline={<h3>Mapping the literature &amp; opportunity space</h3>}
       text={
-        <p class="text-l primaryMain">
-          As a first step,{" "}
-          <span class="text-l text-title">
-            I investigated existing research{" "}
-          </span>{" "}
-          on gaze behavior, the challenges of visually impaired individuals in
-          the context of job interviews, as well as existing assistive
-          technologies that aim to address the inaccessibility of information
-          for visually impaired individuals in the broader, face-to-face
-          conversational context. By bringing this information together, I was
-          able to identify{" "}
-          <span class="text-l text-title">
-            {" "}
-            the need for additional primary research to understand the role of
-            gaze behavior for visually impaired individuals in the setting of a
-            job interview.
+        <p className="text-l primaryMain">
+          I began with secondary research across three areas: nonverbal gaze
+          behavior, barriers faced by visually impaired job candidates, and
+          existing conversational assistive technologies. Synthesizing this work
+          revealed a clear gap: almost no prior research examined how visually
+          impaired candidates experience and navigate{" "}
+          <span className="text-l text-title">
+            bidirectional gaze in job interviews
           </span>
+          .
         </p>
       }
       content={
         <img
-          class="main-content-container"
+          className="main-content-container"
           src={gazeSecondaryResearch}
-          alt={
-            "A visualization of the different areas I investigated during my phase of secondary research. I displays three branched structures, one for the areas gaze behavior, challenges of visually impaired individuals, and assistive technologies for the conversational context. As an outcome of the research, I identified the concrete information coded through gaze which is inaccessiblet to visually impaired individuals, the general challenges of visually impaired individuals concerning gaze behavior, and what user needs current solutions in the conversational context are already addressing, and their effectiveness and the opportunity space."
-          }
+          alt="Diagram mapping secondary research across gaze behavior, challenges of visually impaired candidates, and existing assistive technologies."
         />
       }
     />
@@ -121,25 +96,23 @@ const GazeVisualImpairment = () => {
   const discovery_contentblock_2 = (
     <ContentBlock
       size={size}
-      headline={<h3>Talking to the target group</h3>}
+      headline={<h3>Interviewing visually impaired job candidates</h3>}
       text={
-        <p class="text-l primaryMain">
-          With the goal to understand the role of gaze behavior for visually
-          impaired job candidates , I conducted{" "}
-          <span class="text-l text-title">
-            remote user interviews with eight visually impaired individuals.
+        <p className="text-l primaryMain">
+          To ground the design in lived experience, I conducted{" "}
+          <span className="text-l text-title">
+            semi-structured remote interviews with 8 visually impaired
+            participants
           </span>{" "}
-          I prepared a semi-structured interview outline that covered three main
-          areas of interest.
+          covering three themes: general job-interview challenges, the role of
+          eye contact, and early reactions to gaze-augmentation concepts.
         </p>
       }
       content={
         <img
-          class="main-content-container"
+          className="main-content-container"
           src={gazeQuestions}
-          alt={
-            "A visualization displaying the three question blocks I prepared in my semi-structured interview outline: one block about the role of gaze behavior in job interviews, another one on the general experiences in job interviews with focus on challenges, and a final block on high-level feedback one existing concepts to support visually impaired individuals to express and perceive gaze."
-          }
+          alt="Overview of the three question blocks in the semi-structured interview guide."
         />
       }
     />
@@ -148,97 +121,110 @@ const GazeVisualImpairment = () => {
   const discovery_contentblock_3 = (
     <ContentBlock
       size={size}
+      headline={<h3>Qualitative synthesis &amp; affinity mapping</h3>}
       text={
-        <p class="text-l primaryMain">
-          I used{" "}
+        <p className="text-l primaryMain">
+          I transcribed and coded all interview sessions in{" "}
           <a
-            class="inline-link text-l"
+            className="inline-prose-link"
             target="_blank"
             href="https://condens.io/"
             rel="noreferrer"
           >
-            condens.io
-          </a>{" "}
-          to automatically transcribe my interview recordings, tag relevant
-          insights, and create affinity maps to further cluster my insights.
+            Condens
+          </a>
+          , clustering recurring behavioral patterns and emotional pain points
+          into one core unmet user need:{" "}
+          <span className="text-l text-title">
+            perceiving the interviewer's gaze to gauge attention
+          </span>
+          .
         </p>
       }
       content={
         <img
-          class="main-content-container"
+          className="main-content-container"
           src={gazeHighlights}
-          alt={
-            "A screenshot of how I organized and grouped my research findings in the research tool condens. For each area of interest, I clustered the findings into reemerging patterns."
-          }
+          alt="Affinity mapping and coded interview highlights organized in Condens."
         />
       }
     />
   );
 
-  const listItemsQuestions = [
+  const interviewFindings = [
     {
-      icon: (
-        <img
-          class="icon-small"
-          src={importantIcon}
-          alt="An icon showing an exclamation mark in the center of a star"
-        />
+      title: "Gaze signals respect",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+          <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+          <path d="m21 3 1 11h-2" />
+          <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+          <path d="M3 4h8" />
+        </svg>
       ),
-      headline: "Gaze is important",
-      text: "The participants stated that either from own experiences or explanations of sighted individuals, they learned about the association of eye contact with respect and attention. Both of which were found to be of great importance in job interviews.",
+      text: (
+        <p className="text-l text-primary">
+          Participants knew sighted interviewers associate eye contact with
+          attention and respect, making it high-stakes in job interviews.
+        </p>
+      ),
     },
     {
-      icon: (
-        <img
-          class="icon-small"
-          src={stressIcon}
-          alt="An icon showing a heart, a line indicating a heartbeat, and an exclamation mark"
-        />
+      title: "High interview pressure",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
       ),
-      headline: "Job interviews are stressful",
-      text: "Visually impaired job candidates want to present themselves from their best side, and make a positive and capable impression. They experienced that due to their impairment, they had to justify their skills and competence even stronger, as they were frequently confronted with misconceptions on the capabilities of visually impaired individuals, especially in the context of the workforce.",
+      text: (
+        <p className="text-l text-primary">
+          Candidates felt extra pressure to prove competence and counter
+          workplace misconceptions about visual impairment.
+        </p>
+      ),
     },
     {
-      icon: (
-        <img
-          class="icon-small"
-          src={tiredIcon}
-          alt="An icon showing a tired smiley face"
-        />
+      title: "Expressing gaze is exhausting",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M8 15s1.5-2 4-2 4 2 4 2" />
+          <line x1="9" y1="9" x2="9.01" y2="9" />
+          <line x1="15" y1="9" x2="15.01" y2="9" />
+        </svg>
       ),
-      headline: "Expressing gaze is exhausting",
-      text: "Visually impaired job candidates are putting effort in simulating eye contact although they cannot perceive the eyes of their conversation partner. They want to show their respect and attention, which is why they try to direct their gaze at their partner. However, it requires great effort to focus on something you cannot perceive, and anchor your eyes on.",
+      text: (
+        <p className="text-l text-primary">
+          Simulating eye contact without a visible anchor point required
+          constant mental effort throughout the conversation.
+        </p>
+      ),
     },
     {
-      icon: (
-        <img
-          class="icon-small"
-          src={icon_diamond}
-          alt="An icon showing a diamond"
-        />
+      title: "Perceiving gaze adds value",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 3h12l4 6-10 13L2 9Z" />
+          <path d="M11 3 8 9l4 13 4-13-3-6" />
+          <path d="M2 9h20" />
+        </svg>
       ),
-      headline: "Perceiving gaze would add value",
-      text: "Visually impaired job candidates have limited capabilities to perceive the interviewer’s gaze. They wish to be able to access this information though, to support them determining the attention of the interviewer. Based on this information, they would expect to gain better insights on how the conversation is developing, if they need to be more persuasive, and to get more insights on how the interviewer reacts to certain topics.",
+      text: (
+        <p className="text-l text-primary">
+          Knowing when the interviewer was looking at them would help candidates
+          gauge engagement, adapt persuasion, and read reactions.
+        </p>
+      ),
     },
   ];
 
   const discovery_contentblock_4 = (
     <ContentBlock
       size={size}
-      text={
-        <p class="text-l primaryMain">
-          The <span class="text-l text-title">key findings</span> of the user
-          interviews were as follows:
-        </p>
-      }
+      headline={<h3>Four key findings from the interviews</h3>}
       content={
-        <ItemGroup
-          type="underline"
-          size="small"
-          expandable={true}
-          length={4}
-          items={listItemsQuestions}
-        />
+        <CardGroup items={interviewFindings} textAlign="left" maxPerRow="two" />
       }
     />
   );
@@ -246,163 +232,297 @@ const GazeVisualImpairment = () => {
   const design_contentblock_1 = (
     <ContentBlock
       size={size}
-      // headline={<h3>Exploring the solution space</h3>}
-      text={<p class="text-l primaryMain">To be continued...</p>}
+      headline={<h3>Designing &amp; prototyping three customizable VR cues</h3>}
+      text={
+        <>
+          <p className="text-l primaryMain">
+            To explore the design space systematically, I grounded three visual
+            gaze cues in three dimensions:
+          </p>
+          <ul className="case-inline-bullets">
+            <li>
+              <strong className="text-title">Perception:</strong> supporting
+              central vs. peripheral residual vision.
+            </li>
+            <li>
+              <strong className="text-title">Spatialization:</strong> anchoring
+              the cue to the interviewer vs. the headset.
+            </li>
+            <li>
+              <strong className="text-title">Contextualization:</strong>{" "}
+              signaling who is looking without disrupting conversation.
+            </li>
+          </ul>
+          <p className="text-l primaryMain">
+            I implemented the three cues in a Unity VR interview environment
+            with an interactive{" "}
+            <span className="text-l text-title">
+              per-user calibration step for size, opacity, and color
+            </span>{" "}
+            so each participant could tune visibility to their residual vision.
+          </p>
+        </>
+      }
+      content={
+        <div className="case-vr-showcase">
+          <div className="case-tri-panels">
+            <figure className="case-tri-panel">
+              <div className="case-tri-label">
+                <div className="case-tri-title-row">
+                  <svg className="case-tri-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="8" cy="12" r="3" />
+                    <circle cx="16" cy="12" r="3" />
+                  </svg>
+                  <strong>EYES</strong>
+                </div>
+                <span>High-contrast markers anchored on the interviewer's eyes.</span>
+              </div>
+              <img
+                src={vrEyes}
+                alt="Unity VR interview scene with EYES visual gaze cue."
+              />
+            </figure>
+            <figure className="case-tri-panel">
+              <div className="case-tri-label">
+                <div className="case-tri-title-row">
+                  <svg className="case-tri-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <strong>HALO</strong>
+                </div>
+                <span>Luminous ring framing the interviewer's head.</span>
+              </div>
+              <img
+                src={vrHalo}
+                alt="Unity VR interview scene with HALO visual gaze cue."
+              />
+            </figure>
+            <figure className="case-tri-panel">
+              <div className="case-tri-label">
+                <div className="case-tri-title-row">
+                  <svg className="case-tri-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                  </svg>
+                  <strong>FRAME</strong>
+                </div>
+                <span>Headset-locked border around the peripheral field of view.</span>
+              </div>
+              <img
+                src={vrFrame}
+                alt="Unity VR interview scene with FRAME visual gaze cue."
+              />
+            </figure>
+          </div>
+
+          <div className="case-cal-section">
+            <p className="case-cal-heading">
+              Per-participant calibration options
+            </p>
+            <div className="case-cal-groups">
+              <div className="case-cal-group">
+                <span className="case-cal-label">Size</span>
+                <div className="case-cal-pair">
+                  <img src={vrCalSize1} alt="Small cue size calibration" />
+                  <img src={vrCalSize2} alt="Large cue size calibration" />
+                </div>
+              </div>
+              <div className="case-cal-group">
+                <span className="case-cal-label">Opacity</span>
+                <div className="case-cal-pair">
+                  <img src={vrCalOpacity1} alt="Low cue opacity calibration" />
+                  <img src={vrCalOpacity2} alt="High cue opacity calibration" />
+                </div>
+              </div>
+              <div className="case-cal-group">
+                <span className="case-cal-label">Color</span>
+                <div className="case-cal-pair">
+                  <img src={vrCalColor1} alt="Magenta cue color calibration" />
+                  <img src={vrCalColor2} alt="Yellow cue color calibration" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
     />
   );
 
-  const design_contentblock_2 = (
+  const pilotFindings = [
+    {
+      title: "EYES · Natural, central-only",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="8" cy="12" r="3" />
+          <circle cx="16" cy="12" r="3" />
+        </svg>
+      ),
+      text: (
+        <p className="text-l text-primary">
+          Felt natural and directly linked to the interviewer, but depended on
+          intact central vision to perceive reliably.
+        </p>
+      ),
+    },
+    {
+      title: "HALO · Best overall balance",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      ),
+      text: (
+        <p className="text-l text-primary">
+          Stayed visually linked to the interviewer while remaining
+          non-intrusive across both central and peripheral vision.
+        </p>
+      ),
+    },
+    {
+      title: "FRAME · Distant & restrictive",
+      svg: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="3" />
+        </svg>
+      ),
+      text: (
+        <p className="text-l text-primary">
+          Perceived as restrictive and detached from the interviewer, and
+          relied heavily on peripheral vision.
+        </p>
+      ),
+    },
+  ];
+
+  const pilot_block_1 = (
     <ContentBlock
       size={size}
-      headline={<h3>Designing for gaze</h3>}
+      headline={<h3>4-participant VR pilot study</h3>}
       text={
-        <p class="text-l primaryMain">
-          With the requirements in mind, I explored different{" "}
-          <span class="text-l text-title">gaze-based interface designs</span>{" "}
-          for likert items covering either a discrete or a continuous scale.
-          Together with my supervisor I evaluated the designs and selected the
-          four designs variants with the biggest potential.
+        <p className="text-l primaryMain">
+          I piloted the prototype with{" "}
+          <span className="text-l text-title">
+            4 visually impaired participants
+          </span>
+          : each customized their visual parameters, experienced all four cue
+          conditions in the simulated interview, and shared qualitative feedback
+          on perceptibility, comfort, and distraction.
         </p>
       }
       content={
-        <img
-          class="main-content-container"
-          src={gazeQuestions}
-          alt={
-            "Screenshot of the ideation workspace, showing different sketches for gaze-based interface design."
-          }
-        />
+        <>
+          <CardGroup items={pilotFindings} textAlign="left" maxPerRow="three" />
+          <blockquote className="case-pullquote">
+            "It was much more than what I usually perceive myself."
+            <cite>Participant 3, VR pilot study</cite>
+          </blockquote>
+        </>
       }
     />
   );
 
-  const design_contentblock_3 = (
+  const guidelines = [
+    {
+      num: "01",
+      title: "Ensure perceivability",
+      desc: "Support customizable size, opacity, and contrast for diverse residual vision.",
+    },
+    {
+      num: "02",
+      title: "Acknowledge context",
+      desc: "Adapt cue intensity to high-stakes social settings like job interviews.",
+    },
+    {
+      num: "03",
+      title: "Consider spatialization",
+      desc: "Anchor visual cues to the interviewer rather than detaching them to the headset.",
+    },
+    {
+      num: "04",
+      title: "Support interpretation",
+      desc: "Make gaze direction and mutual attention unambiguous at a glance.",
+    },
+    {
+      num: "05",
+      title: "Ensure realism",
+      desc: "Keep cues natural enough to preserve rapport and conversational flow.",
+    },
+    {
+      num: "06",
+      title: "Offer discreetness",
+      desc: "Avoid intrusive overlays that compete with listening and speaking.",
+    },
+  ];
+
+  const pilot_block_2 = (
     <ContentBlock
       size={size}
+      headline={<h3>Six design guidelines for accessible gaze cues</h3>}
       text={
-        <p class="text-l primaryMain">
-          I then continued with an exploration of the possible{" "}
-          <span class="text-l text-title">states and transitions</span>, as well
-          as how to best provide{" "}
-          <span class="text-l text-title">visual feedback</span> to the user.
-          The <span class="text-l text-title">interaction flow</span> below
-          showcases the outcome of my exploration for one of the design
-          variants.
-        </p>
-      }
-      content={
-        <img
-          class="main-content-container"
-          src={gazeSecondaryResearch}
-          alt={
-            "Screenshot of the the interaction flow of one of the four selected variants, depitcting states and transitions and feedback provided to the user."
-          }
-        />
+        <ol className="case-guidelines-grid">
+          {guidelines.map((g) => (
+            <li key={g.num} className="case-guideline-item">
+              <span className="case-guideline-num">{g.num}</span>
+              <div className="case-guideline-body">
+                <strong>{g.title}</strong>
+                <span>{g.desc}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
       }
     />
   );
 
-  const implementation_contentblock_1 = (
-    <ContentBlock
-      size={size}
-      headline={<h3>A gaze-based web application</h3>}
-      text={
-        <p class="text-l primaryMain">
-          I translated my designs into{" "}
-          <a
-            class="inline-link text-l inverted"
-            target="_blank"
-            href="https://github.com/catherinekago/surv-eye"
-            rel="noreferrer"
-          >
-            concrete interface implementations
-          </a>{" "}
-          and set up data collection algorithms in the background to collect
-          quantitative data during my user testings. To capture gaze input in
-          real-time I used the eye-tracking library{" "}
-          <a
-            class="inline-link text-l"
-            target="_blank"
-            href="https://webgazer.cs.brown.edu/"
-            rel="noreferrer"
-          >
-            Webgazer
-          </a>{" "}
-          and adjusted the library to better suit my use case.
-        </p>
-      }
-      content={
-        <img
-          class="main-content-container"
-          src={mockup}
-          alt={
-            "A mockup of the four interface designs. The first one shows a design where the likert scale is divided into seven blocks that cover about half of the screen's height. Once the user's gaze is identified to touch one of the blocks, the selection process begins. For the second one, the likert scale is displayed two times: first in a gaze-insensitive inspection area, and also within a gaze-sensitive interaction area. The user can inspect the question and the corresponding options, and then follow a line connecting the option they want to chose to the corresponding interaction element. The third one shows an interface for a slider component. Within a gaze insensitive inspection area, the user can see the question as well as the slider and its current knob position. Beneath, there is another slider displayed, where the user can look ath the left and right side of the knob to move the knob towards their gaze position. The fourth mockup also depicts a slider interface. Here the user has two buttons spanning 50% of the screen width each, whcih the user can select to control the slider component underneath. Once the user is satisfied, they can drop their gaze to the lower screen border which triggers the knob movement to stop."
-          }
-        />
-      }
-    />
-  );
-
-  const evaluation_contentblock_1 = (
-    <ContentBlock
-      size={size}
-      headline={<h3>Collecting feedback</h3>}
-      text={
-        <p class="text-l primaryMain">
-          I tested my designs with{" "}
-          <span class="text-l text-title">16 individuals.</span> During my study
-          I collected quantiative and qualitative feedback. I transferred my
-          transcripts to a Miro board and{" "}
-          <span class="text-l text-title">
-            categorized the qualitative feedback
-          </span>{" "}
-          as “positive feedback”, “negative feedback”, and “requests and
-          observations”, and clustered the feedback according to recurring
-          themes.
-        </p>
-      }
-      content={
-        <img
-          class="main-content-container"
-          src={surveyeUserstudyFeedback}
-          alt={
-            "Screenshot of the ideation user feedback workspace, showing digital sticky notes categorized and further clustered by common themes."
-          }
-        />
-      }
-    />
-  );
-
-  const evaluation_contentblock_2 = (
-    <ContentBlock
-      size={size}
-      headline={<h3>Making sense of it</h3>}
-      text={
-        <p class="text-l primaryMain">
-          Based on the insights of the user testing, I was able to derive{" "}
-          <span class="text-l text-title">eight recommendations</span> for the
-          design of gaze-based interfaces for manually impaired individuals:
-        </p>
-      }
-    />
+  const outcome_block = (
+    <div className="case-callout-card">
+      <div className="case-callout-header">
+        <div className="case-callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" />
+          </svg>
+        </div>
+        <h3>Published at ACM Augmented Humans (AHs) 2026 · Honorable Mention</h3>
+      </div>
+      <p className="text-l primaryMain">
+        The qualitative interview insights, three customizable VR gaze-cue
+        concepts, and 4-participant pilot refinements from this thesis directly
+        informed our co-authored full paper,{" "}
+        <em>
+          Making Eye Contact Accessible: Augmenting Gaze in Job Interviews for
+          People with Visual Impairments
+        </em>
+        , which received a{" "}
+        <span className="text-l text-title">Best Paper Honorable Mention</span>{" "}
+        at ACM AHs 2026.
+      </p>
+      <div className="case-callout-links">
+        <a
+          className="outlink"
+          href="https://dl.acm.org/doi/10.1145/3795011.3795045"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Read paper <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
   );
 
   return (
     <>
       <ProjectHero
-        image={GazeHero}
-        imageAlt="Visual gaze cues designed for visually impaired candidates in VR job interviews."
+        image={ah2026Hero}
+        imageAlt="Visual gaze cues (EYES, HALO, FRAME, and baseline) in the VR job interview environment."
       />
 
-      {/* Hero */}
       <CaseStudyOverview
         title={title}
         challenge={challenge}
         solution={solution}
         description={description}
       />
-
-      {/* Setting the scene */}
 
       <CaseStudyContent
         color="white"
@@ -415,61 +535,25 @@ const GazeVisualImpairment = () => {
         ]}
       />
 
-      {/* Design */}
-
       <CaseStudyContent
         color="grey-light"
-        section="Design"
-        content={[
-          design_contentblock_1,
-          // design_contentblock_2,
-          // design_contentblock_3,
-        ]}
+        section="Design & VR prototype"
+        content={[design_contentblock_1]}
       />
 
-      {/* Implementation */}
-      {/* 
       <CaseStudyContent
         color="white"
-        section="Prototypical Implementation"
-        content={[implementation_contentblock_1]}
-      /> */}
-
-      {/* User study */}
-
-      {/* <CaseStudyContent
-        section="Evaluation"
-        color="grey-light"
-        content={[evaluation_contentblock_1, evaluation_contentblock_2]}
+        section="Pilot evaluation"
+        content={[pilot_block_1]}
       />
 
       <CaseStudyContent
-        section="Reflection"
-        color="dark"
-        content={[
-          <ContentBlock
-            size={size}
-            headline={<h3>Three reasons why...</h3>}
-            text={
-              <p class="text-l text-light">
-                ... I absolutely loved working on this project:
-              </p>
-            }
-            content={threeReasonsWhy.map((item) => (
-              <div class={"content-horizontal item-icons"}>
-                <img class="icon-extrabig" src={item.icon} alt={item.alt} />
-                {item.text}
-              </div>
-            ))}
-          />,
-        ]}
-      /> */}
-
-      <NextProject
-        project="SurvEye"
-        button="View case study"
-        link="/surveye"
+        color="grey-light"
+        section="Outcomes"
+        content={[pilot_block_2, outcome_block]}
       />
+
+      <NextProject />
     </>
   );
 };

@@ -1,7 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface");
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
-/* || GENERAL STYLES */
+/* || GENERAL STYLES (fonts self-hosted via @fontsource in src/index.js) */
 
 /* || COLORS */
 
@@ -92,11 +89,11 @@ $transition: 100ms ease-out 100ms;
 
 %comment {
   transition: $transition;
-  font-family: "Space Mono";
+  font-family: "Poppins";
   font-style: normal;
-  color: $textMedium !important;
+  color: #525860 !important;
   margin: 0px;
-  line-height: 145%;
+  line-height: 150%;
   text-align: left;
 }
 
@@ -176,15 +173,7 @@ li {
 
 .text-comment {
   @extend %comment;
-  font-size: 12px;
-
-  @media (min-width: $screen-s-min) {
-    font-size: 14px !important;
-  }
-
-  @media (min-width: $screen-xl-min) {
-    font-size: 14px !important;
-  }
+  font-size: 13px !important;
 }
 
 .italic {

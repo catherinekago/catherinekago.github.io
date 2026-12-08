@@ -23,6 +23,7 @@ const peerReviewed = [
     visual: frpVisual,
     visualAlt:
       "Conceptual diagram of fixation-locked EEG and eye tracking on a bar chart",
+    osfUrl: "https://osf.io/5scxy/overview",
     forthcoming: "Coming soon on IEEE Xplore",
   },
   {
@@ -206,6 +207,16 @@ const Publications = () => {
                           rel="noreferrer"
                         >
                           Paper <span aria-hidden="true">&#8599;</span>
+                        </a>
+                      )}
+                      {paper.osfUrl && (
+                        <a
+                          className="outlink"
+                          href={paper.osfUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          OSF <span aria-hidden="true">&#8599;</span>
                         </a>
                       )}
                       {paper.forthcoming && (

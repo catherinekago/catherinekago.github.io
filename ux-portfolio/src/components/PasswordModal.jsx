@@ -37,32 +37,27 @@ const PasswordModal = ({ closeModal, passwordChecker }) => {
     setInputFocused(true);
   };
 
-  const setFocus = () => {
-    // Using current to access the DOM element and calling focus
-    inputRef.current.focus();
-  };
-
   const handleInputBlur = () => {
     setInputFocused(false);
   };
 
   return (
-    <div class="password-modal-wrapper">
-      <div class="password-modal">
-        <div class="password-header">
+    <div className="password-modal-wrapper">
+      <div className="password-modal">
+        <div className="password-header">
           <img
-            class="icon-small"
+            className="icon-small"
             src={close}
             onClick={closeModal}
-            alt="close icon"
+            alt="Close modal"
           />
         </div>
-        <div class="password-body">
-          <h3 class="primaryMain">Password, please!</h3>
-          <div class="password-controls">
-            <div class="password-input-container">
+        <div className="password-body">
+          <h3 className="primaryMain">Password, please!</h3>
+          <div className="password-controls">
+            <div className="password-input-container">
               <input
-                type="input"
+                type="password"
                 id="password"
                 placeholder="Password"
                 value={password}
@@ -81,18 +76,18 @@ const PasswordModal = ({ closeModal, passwordChecker }) => {
               />
               {error && <p className="error-text">{error}</p>}
             </div>
-            <button onClick={handleViewProjectClick}>View Project</button>
+            <button type="button" onClick={handleViewProjectClick}>
+              View project
+            </button>
           </div>
-          <p class="primaryMain text-l">
-            <span class="text-l text-title"> Don’t know the password? </span>
-            {<br />}
+          <p className="primaryMain text-l">
+            <span className="text-l text-title">Don't know the password?</span>
+            <br />
             <a
-              class="text-l inline-link inverted"
-              target="_blank"
-              href="mailto:kathrin.schnizer@gmail.com"
-              rel="noreferrer"
+              className="inline-prose-link"
+              href="mailto:kathrin.schnizer@gmail.com?subject=Portfolio%20password%20request"
             >
-              Contact me
+              Email me
             </a>{" "}
             to request it.
           </p>

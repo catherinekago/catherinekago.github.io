@@ -35,7 +35,7 @@ const ProjectTeaser = (props) => {
         {props.locked && (
           <span
             className="lock-chip"
-            title="Password protected (NDA)"
+            title="Password protected"
             aria-label="Password protected"
           >
             <svg
@@ -68,12 +68,12 @@ const ProjectTeaser = (props) => {
   );
 
   const imageContainer = props.onClick ? (
-    <Link class="project-teaser-image" onClick={props.onClick}>
-      <img src={images[props.slug]} />
+    <Link className="project-teaser-image" onClick={props.onClick}>
+      <img src={images[props.slug]} alt={props.title} />
     </Link>
   ) : (
-    <Link class="project-teaser-image" to={props.link}>
-      <img src={images[props.slug]} />
+    <Link className="project-teaser-image" to={props.link}>
+      <img src={images[props.slug]} alt={props.title} />
     </Link>
   );
 

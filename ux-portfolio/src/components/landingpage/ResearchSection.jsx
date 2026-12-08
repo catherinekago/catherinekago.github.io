@@ -16,6 +16,7 @@ const selectedResearch = [
       "Conceptual diagram of fixation-locked EEG and eye tracking on a bar chart",
     takeaway:
       "Combined eye tracking and EEG across 25 participants to detect whether a chart element is task-relevant at the moment of fixation, without explicit user input.",
+    osfUrl: "https://osf.io/5scxy/overview",
     forthcoming: "Coming soon on IEEE Xplore",
   },
   {
@@ -113,6 +114,16 @@ const ResearchSection = () => {
                         rel="noreferrer"
                       >
                         Paper <span aria-hidden="true">&#8599;</span>
+                      </a>
+                    )}
+                    {paper.osfUrl && (
+                      <a
+                        className="outlink pub-paper-link"
+                        href={paper.osfUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        OSF <span aria-hidden="true">&#8599;</span>
                       </a>
                     )}
                     {paper.forthcoming && (

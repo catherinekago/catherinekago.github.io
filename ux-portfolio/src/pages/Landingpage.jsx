@@ -7,7 +7,6 @@ import "./Landingpage.scss";
 import Contact from "./Contact";
 import Carousel from "../components/landingpage/Carousel";
 import { useState, useEffect } from "react";
-import ProjectFooter from "../components/case-study-components/ProjectFooter";
 import PasswordModal from "../components/PasswordModal";
 
 const Portfolio = () => {
@@ -117,7 +116,6 @@ const Portfolio = () => {
       </div>
       <Carousel />
       <Contact section="true" />
-      <ProjectFooter />
 
       {/* Glassmorphism overlay */}
       {password && (

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Contact.scss";
 import "./../style/style.scss";
 
@@ -65,7 +66,10 @@ const Contact = (props) => {
               {EMAIL}
             </a>
             <p className="contact-banner-meta">
-              Kathrin Schnizer · HCI &amp; UX Researcher
+              Kathrin Schnizer · HCI &amp; UX Researcher ·{" "}
+              <Link className="contact-banner-legal" to="/legal">
+                Legal &amp; Privacy
+              </Link>
             </p>
           </div>
           <div className="contact-banner-actions" aria-label="Links">

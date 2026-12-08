@@ -6,13 +6,13 @@ import portrait from "../../assets/images/portrait.svg";
 const Hero = (props) => {
   return (
     <>
-      <div class="main-background-container container-white">
-        <div id="home-hero-container" class="main-content-container">
+      <div className="main-background-container container-white">
+        <div id="home-hero-container" className="main-content-container">
           {props.width < 600 ? (
             <img
-              class="illustration-section responsive-img-top"
+              className="illustration-section responsive-img-top"
               src={portrait}
-              alt="Portrait of Kathrin Schnizer, the creator of this portfolio."
+              alt="Portrait of Kathrin Schnizer"
             />
           ) : null}
           <div id="hero-text-container">
@@ -45,11 +45,11 @@ const Hero = (props) => {
               </ScrollIntoView>
             </div>
           </div>
-          {props.width > 600 ? (
+          {props.width >= 600 ? (
             <img
-              class="illustration-section responsive-img-top"
+              className="illustration-section responsive-img-top"
               src={portrait}
-              alt="Portrait of Kathrin Schnizer, the creator of this portfolio."
+              alt="Portrait of Kathrin Schnizer"
             />
           ) : null}
         </div>

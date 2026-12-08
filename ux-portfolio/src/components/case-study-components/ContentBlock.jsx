@@ -3,17 +3,20 @@ import React from "react";
 const ContentBlock = (props) => {
   const blockAlignment =
     props.alignment === "horizontal"
-      ? "content-horizontal"
+      ? props.wideImage
+        ? "content-horizontal content-horizontal-wide-img"
+        : "content-horizontal"
       : "content-vertical";
 
-  const imageContainer = (
+  const hasVisual = Boolean(props.content || props.imageDescription);
+  const imgContent = hasVisual ? (
     <div class="image-container">
       {props.content}
-      <p class="text-comment">{props.imageDescription}</p>
+      {props.imageDescription ? (
+        <p class="text-comment">{props.imageDescription}</p>
+      ) : null}
     </div>
-  );
-
-  const imgContent = imageContainer;
+  ) : null;
 
   return (
     <div class={blockAlignment}>
