@@ -103,10 +103,14 @@
   .pub-title {
     font-family: "Poppins";
     font-weight: 600 !important;
-    font-size: 15px !important;
-    line-height: 145%;
+    font-size: 17px !important;
+    line-height: 1.38;
     color: $primaryMain;
     margin: 0;
+
+    @media (min-width: $screen-m-min) {
+      font-size: 18px !important;
+    }
   }
 
   .pub-badges {
@@ -161,7 +165,8 @@
   .pub-takeaway {
     color: $primaryMain;
     width: 100%;
-    font-size: 14px !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
     margin-bottom: 10px;
   }
 

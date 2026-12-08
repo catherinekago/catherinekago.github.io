@@ -173,7 +173,7 @@ li {
 
 .text-comment {
   @extend %comment;
-  font-size: 13px !important;
+  font-size: 14px !important;
 }
 
 .italic {
@@ -231,7 +231,7 @@ li {
 
 .text-l {
   @extend %text;
-  font-size: 15px;
+  font-size: 16px;
 
   @media (min-width: $screen-s-min) {
     font-size: 16px !important;
