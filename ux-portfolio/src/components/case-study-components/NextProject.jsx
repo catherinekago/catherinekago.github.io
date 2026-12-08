@@ -4,11 +4,11 @@ import Section from "../atoms/Section";
 import PasswordModal from "../PasswordModal";
 import "./NextProject.scss";
 
-import AITeaser from "../../assets/images/AImatching/AImatching_teaser.png";
-import MVPTeaser from "../../assets/images/MVP/mvp_teaser.png";
-import CPYouTeaser from "../../assets/images/CPYou/you_hero.png";
-import SurvEyeTeaser from "../../assets/images/surveye_teaser.png";
-import GazeTeaser from "../../assets/images/GazeVisualImpairment/gaze_teaser.png";
+import AITeaser from "../../assets/images/AImatching/AImatching_teaser.webp";
+import MVPTeaser from "../../assets/images/MVP/mvp_teaser.webp";
+import CPYouTeaser from "../../assets/images/CPYou/you_hero.webp";
+import SurvEyeTeaser from "../../assets/images/surveye_teaser.webp";
+import GazeTeaser from "../../assets/images/GazeVisualImpairment/gaze_teaser.webp";
 
 const ALL_CASE_STUDIES = [
   {
@@ -115,7 +115,7 @@ const NextProject = () => {
                 onClick={() => handleCardClick(study)}
               >
                 <div className="more-project-thumb">
-                  <img src={study.image} alt={study.title} />
+                  <img src={study.image} alt={study.title} loading="lazy" />
                 </div>
                 <div className="more-project-body">
                   <div className="more-project-tags">

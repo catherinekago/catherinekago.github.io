@@ -2,10 +2,10 @@ import React, { useState, useEffect } from "react";
 import "./../../style/style.scss";
 import "./../../components/case-study-components/CarouselProject.scss";
 
-import CPYouHero from "../../assets/images/CPYou/you_hero.svg";
+import CPYouHero from "../../assets/images/CPYou/you_hero.webp";
 import NextProject from "../../components/case-study-components/NextProject";
 import you_personas from "../../assets/images/CPYou/you_personas.png";
-import you_brand from "../../assets/images/CPYou/you_brand.png";
+import you_brand from "../../assets/images/CPYou/you_brand.webp";
 import you_feature_1 from "../../assets/images/CPYou/you_feature_1.png";
 import you_feature_2 from "../../assets/images/CPYou/you_feature_2.png";
 import you_feature_3 from "../../assets/images/CPYou/you_feature_3.png";

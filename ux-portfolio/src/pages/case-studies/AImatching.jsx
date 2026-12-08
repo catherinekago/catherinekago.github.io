@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import "./../../style/style.scss";
 import "./../../components/case-study-components/CarouselProject.scss";
 
-import AIHero from "../../assets/images/AImatching/AImatching_hero.png";
+import AIHero from "../../assets/images/AImatching/AImatching_hero.webp";
 import NextProject from "../../components/case-study-components/NextProject";
 
 import ProjectHero from "../../components/project-components/ProjectHero";
@@ -13,8 +13,8 @@ import ContentBlock from "../../components/case-study-components/ContentBlock";
 import CaseStudyContent from "../../components/case-study-components/CaseStudyContent";
 import CardGroup from "../../components/groups/CardGroup";
 
-import UserResearch from "../../assets/images/AImatching/AImatching_research.png";
-import UserFlow from "../../assets/images/AImatching/AImatching_userflow.png";
+import UserResearch from "../../assets/images/AImatching/AImatching_research.webp";
+import UserFlow from "../../assets/images/AImatching/AImatching_userflow.webp";
 import InteractionLevels from "../../assets/images/AImatching/AImatching_interactions.jpg";
 import InformationArchitecture from "../../assets/images/AImatching/AImatching_IA.png";
 import PoCDesign from "../../assets/images/AImatching/AImatching_PoCDesign.jpg";

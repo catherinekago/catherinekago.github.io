@@ -2,12 +2,12 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./ProjectTeaser.scss";
 import Chip from "../atoms/Chip";
-import SurveyeHero from "../../assets/images/surveye_teaser.png";
-import DesignSystem from "../../assets/images//DesignSystem/ds_hero.svg";
-import MVP from "../../assets/images/MVP/mvp_teaser.png";
-import CPYouHero from "../../assets/images//CPYou/you_hero.png";
-import GazeHero from "../../assets/images//GazeVisualImpairment/gaze_teaser.png";
-import AITeaser from "../../assets/images//AImatching/AImatching_teaser.png";
+import SurveyeHero from "../../assets/images/surveye_teaser.webp";
+import DesignSystem from "../../assets/images/DesignSystem/ds_hero.svg";
+import MVP from "../../assets/images/MVP/mvp_teaser.webp";
+import CPYouHero from "../../assets/images/CPYou/you_hero.webp";
+import GazeHero from "../../assets/images/GazeVisualImpairment/gaze_teaser.webp";
+import AITeaser from "../../assets/images/AImatching/AImatching_teaser.webp";
 
 const ProjectTeaser = (props) => {
   const className = "project-teaser-container " + props.teaserType;
@@ -69,11 +69,11 @@ const ProjectTeaser = (props) => {
 
   const imageContainer = props.onClick ? (
     <Link className="project-teaser-image" onClick={props.onClick}>
-      <img src={images[props.slug]} alt={props.title} />
+      <img src={images[props.slug]} alt={props.title} loading="lazy" />
     </Link>
   ) : (
     <Link className="project-teaser-image" to={props.link}>
-      <img src={images[props.slug]} alt={props.title} />
+      <img src={images[props.slug]} alt={props.title} loading="lazy" />
     </Link>
   );
 

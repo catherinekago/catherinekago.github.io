@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./../../style/style.scss";
 
 import CaseStudyDescription from "../../components/case-study-components/CaseStudyDescription";
-import SurvEyeHero from "../../assets/images/surveye_hero.png";
+import SurvEyeHero from "../../assets/images/surveye_hero.webp";
 import surveyeTaskFlowHorizontal from "../../assets/images/surveye_task_flow_horizontal.svg";
 
 import ProjectHero from "../../components/project-components/ProjectHero";

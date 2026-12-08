@@ -5,7 +5,7 @@ import Contact from "./Contact";
 import "./Publications.scss";
 import frpVisual from "../assets/images/research/frp_vis2026.svg";
 import contrastPalVisual from "../assets/images/research/contrastpal.svg";
-import gazeVisual from "../assets/images/research/ah2026.png";
+import gazeVisual from "../assets/images/research/ah2026.webp";
 
 const peerReviewed = [
   {
@@ -171,7 +171,7 @@ const Publications = () => {
                       paper.visualFit === "cover" ? " pub-thumb-cover" : ""
                     }`}
                   >
-                    <img src={paper.visual} alt={paper.visualAlt} />
+                    <img src={paper.visual} alt={paper.visualAlt} loading="lazy" />
                   </div>
                   <div className="pub-archive-main">
                     <p className="pub-archive-authors">

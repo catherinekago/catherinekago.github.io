@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./../../style/style.scss";
 
 import CaseStudyDescription from "../../components/case-study-components/CaseStudyDescription";
-import ah2026Hero from "../../assets/images/GazeVisualImpairment/gaze_hero.png";
+import ah2026Hero from "../../assets/images/GazeVisualImpairment/gaze_hero.webp";
 import ProjectHero from "../../components/project-components/ProjectHero";
 import CaseStudyOverview from "../../components/case-study-components/CaseStudyOverview";
 import CaseStudyContent from "../../components/case-study-components/CaseStudyContent";
@@ -10,9 +10,9 @@ import ContentBlock from "../../components/case-study-components/ContentBlock";
 import NextProject from "../../components/case-study-components/NextProject";
 import CardGroup from "../../components/groups/CardGroup";
 
-import gazeQuestions from "../../assets/images/GazeVisualImpairment/gaze-questions.png";
-import gazeSecondaryResearch from "../../assets/images/GazeVisualImpairment/gaze-secondary-research.png";
-import gazeHighlights from "../../assets/images/GazeVisualImpairment/gaze-highlights.png";
+import gazeQuestions from "../../assets/images/GazeVisualImpairment/gaze-questions.webp";
+import gazeSecondaryResearch from "../../assets/images/GazeVisualImpairment/gaze-secondary-research.webp";
+import gazeHighlights from "../../assets/images/GazeVisualImpairment/gaze-highlights.webp";
 import vrEyes from "../../assets/images/GazeVisualImpairment/vr_eyes.png";
 import vrHalo from "../../assets/images/GazeVisualImpairment/vr_halo.png";
 import vrFrame from "../../assets/images/GazeVisualImpairment/vr_frame.png";

@@ -9,9 +9,9 @@ import NextProject from "../../components/case-study-components/NextProject";
 import BeforeAfterSlider from "../../components/case-study-components/BeforeAfterSlider";
 import CardGroup from "../../components/groups/CardGroup";
 
-import mvp_hero from "../../assets/images/MVP/mvp_hero.png";
+import mvp_hero from "../../assets/images/MVP/mvp_hero.webp";
 import mvp_discovery_personas from "../../assets/images/MVP/mvp_discovery_personas.svg";
-import mvp_design_userflow from "../../assets/images/MVP/mvp_design_flow.jpg";
+import mvp_design_userflow from "../../assets/images/MVP/mvp_design_flow.webp";
 import mvp_partner_product from "../../assets/images/MVP/mvp_partner_product.png";
 import mvp_customer_product from "../../assets/images/MVP/mvp_customer_product.png";
 import mvp_partner_before_main from "../../assets/images/MVP/mvp_partner_before_main.png";

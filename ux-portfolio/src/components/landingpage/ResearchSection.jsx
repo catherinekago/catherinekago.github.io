@@ -4,7 +4,7 @@ import Section from "../atoms/Section";
 import "./ResearchSection.scss";
 import frpVisual from "../../assets/images/research/frp_vis2026.svg";
 import contrastPalVisual from "../../assets/images/research/contrastpal.svg";
-import gazeVisual from "../../assets/images/research/ah2026.png";
+import gazeVisual from "../../assets/images/research/ah2026.webp";
 
 const selectedResearch = [
   {
@@ -85,7 +85,7 @@ const ResearchSection = () => {
                     paper.visualFit === "cover" ? " pub-visual-cover" : ""
                   }`}
                 >
-                  <img src={paper.visual} alt={paper.visualAlt} />
+                  <img src={paper.visual} alt={paper.visualAlt} loading="lazy" />
                 </div>
                 <div className="pub-body">
                   <div className="pub-badges">
