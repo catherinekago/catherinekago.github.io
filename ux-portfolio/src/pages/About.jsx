@@ -260,6 +260,18 @@ const About = () => {
               href={cvPdf}
               target="_blank"
               rel="noreferrer"
+              onClick={() => {
+                if (
+                  window.goatcounter &&
+                  typeof window.goatcounter.count === "function"
+                ) {
+                  window.goatcounter.count({
+                    path: "/cv-download",
+                    title: "CV PDF download",
+                    event: true,
+                  });
+                }
+              }}
             >
               Download industry CV (PDF) <span aria-hidden="true">&#8599;</span>
             </a>

@@ -94,6 +94,16 @@ const NextProject = () => {
     const ok = secret.trim() === pendingProject.password;
     if (ok) {
       sessionStorage.setItem("cp_unlocked", "true");
+      if (
+        window.goatcounter &&
+        typeof window.goatcounter.count === "function"
+      ) {
+        window.goatcounter.count({
+          path: "/case-study-unlocked",
+          title: "Protected case studies unlocked",
+          event: true,
+        });
+      }
       const target = pendingProject.link;
       closeModal();
       navigate(target);

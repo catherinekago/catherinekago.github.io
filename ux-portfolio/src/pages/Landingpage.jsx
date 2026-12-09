@@ -69,6 +69,16 @@ const Portfolio = () => {
     const result = secret.trim() === password;
     if (result) {
       sessionStorage.setItem("cp_unlocked", "true");
+      if (
+        window.goatcounter &&
+        typeof window.goatcounter.count === "function"
+      ) {
+        window.goatcounter.count({
+          path: "/case-study-unlocked",
+          title: "Protected case studies unlocked",
+          event: true,
+        });
+      }
       const link = securedLink;
       closePasswordModal();
       window.location.href = "#" + link;

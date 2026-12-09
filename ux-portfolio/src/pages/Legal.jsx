@@ -69,8 +69,8 @@ const Legal = () => {
               <p>
                 All web fonts used on this website are self-hosted locally; no
                 requests are made to Google Fonts or other external font CDNs.
-                To measure aggregated page visits (such as which case studies
-                are viewed), this site uses{" "}
+                To measure aggregated site interactions (such as page views, CV
+                downloads, and protected case-study unlocks), this site uses{" "}
                 <a
                   className="inline-prose-link"
                   href="https://www.goatcounter.com/help/privacy"
