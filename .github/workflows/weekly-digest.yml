@@ -1,0 +1,31 @@
+name: Weekly Portfolio Analytics Digest
+
+on:
+  schedule:
+    # Every Monday at 07:00 UTC (08:00 CET / 09:00 CEST)
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --quiet requests matplotlib numpy
+
+      - name: Generate and email weekly digest
+        env:
+          GOATCOUNTER_SITE: catherinekago
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DIGEST_RECIPIENT: ${{ secrets.DIGEST_RECIPIENT }}
+        run: python .github/scripts/weekly_digest.py
