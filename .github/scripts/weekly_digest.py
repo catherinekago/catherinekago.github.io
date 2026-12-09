@@ -153,13 +153,19 @@ def make_pages_chart(page_rows):
     vals = [i[1] for i in items]
     colors = [BURGUNDY if i[2] else SLATE_PAGE for i in items]
 
-    fig_h = max(1.8, 0.42 * len(items) + 0.4)
+    n = len(items)
+    # Keep a fixed bar thickness (~0.22 in) matching the quarterly chart, even with 1–2 items
+    slot_h = 0.42
+    min_slots = max(n, 3)
+    fig_h = min_slots * slot_h + 0.55
     fig, ax = plt.subplots(figsize=(6.2, fig_h), dpi=220)
     fig.patch.set_facecolor("#FFFFFF")
     ax.set_facecolor("#FFFFFF")
 
-    y = np.arange(len(labels))
-    ax.barh(y, vals, height=0.58, color=colors, zorder=3)
+    # Anchor bars cleanly from the top when fewer than 3 items exist
+    offset = min_slots - n
+    y = np.arange(n) + offset
+    ax.barh(y, vals, height=0.52, color=colors, zorder=3)
 
     vmax = max(max(vals), 1)
     for yi, v, is_cs in zip(y, vals, [i[2] for i in items]):
@@ -172,6 +178,7 @@ def make_pages_chart(page_rows):
 
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=10.2, color=SLATE_DARK)
+    ax.set_ylim(-0.55, min_slots - 0.45)
     ax.set_xlim(0, vmax * 1.18)
     ax.xaxis.set_visible(False)
     for spine in ["top", "right", "bottom"]:
@@ -184,8 +191,14 @@ def make_pages_chart(page_rows):
         Patch(facecolor=SLATE_PAGE, label="Core page"),
     ]
     ax.legend(
-        handles=legend_handles, loc="lower right", frameon=False,
-        fontsize=9.2, ncol=2, handlelength=1.1, columnspacing=1.0,
+        handles=legend_handles,
+        loc="upper right",
+        bbox_to_anchor=(1.0, 1.18),
+        frameon=False,
+        fontsize=9.2,
+        ncol=2,
+        handlelength=1.1,
+        columnspacing=1.0,
     )
 
     plt.tight_layout(pad=0.6)
@@ -434,8 +447,6 @@ def main():
         if count <= 0:
             continue
         label, is_cs = PATH_LABELS.get(path, (path, False))
-        if path == "/" and len(curr_hits) > 1:
-            continue
         page_rows.append((label, count, is_cs))
     page_rows.sort(key=lambda x: x[1], reverse=True)
 
