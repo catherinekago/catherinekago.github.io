@@ -8,6 +8,7 @@ and sends a responsive HTML email via Gmail SMTP.
 
 import os
 import io
+import time
 import base64
 import smtplib
 import datetime as dt
@@ -56,9 +57,16 @@ def gc_get(endpoint, params=None):
         "Authorization": f"Bearer {API_TOKEN}",
         "Content-Type": "application/json",
     }
-    resp = requests.get(f"{API_BASE}/{endpoint}", headers=headers, params=params, timeout=30)
+    for attempt in range(4):
+        time.sleep(0.35)
+        resp = requests.get(f"{API_BASE}/{endpoint}", headers=headers, params=params, timeout=30)
+        if resp.status_code == 429 and attempt < 3:
+            reset = int(resp.headers.get("X-Rate-Limit-Reset", "2"))
+            time.sleep(max(reset, 1) + 0.5)
+            continue
+        resp.raise_for_status()
+        return resp.json()
     resp.raise_for_status()
-    return resp.json()
 
 
 def iso_utc(d):
