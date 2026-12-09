@@ -521,7 +521,7 @@ def main():
         server.login(GMAIL_USER, GMAIL_PASS)
         server.sendmail(GMAIL_USER, [RECIPIENT], msg.as_string())
 
-    print(f"Sent weekly digest to {RECIPIENT}: {curr_visits} visits, {cv_curr} CV downloads, {unlock_curr} unlocks.")
+    print("Weekly digest sent successfully.")
 
 
 if __name__ == "__main__":
