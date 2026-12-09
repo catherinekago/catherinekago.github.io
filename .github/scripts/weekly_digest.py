@@ -8,6 +8,7 @@ and sends a responsive HTML email via Gmail SMTP.
 
 import os
 import io
+import base64
 import smtplib
 import datetime as dt
 from email.mime.multipart import MIMEMultipart
@@ -24,9 +25,10 @@ import numpy as np
 SITE_CODE = os.environ.get("GOATCOUNTER_SITE", "catherinekago")
 API_BASE = f"https://{SITE_CODE}.goatcounter.com/api/v0"
 API_TOKEN = os.environ["GOATCOUNTER_TOKEN"]
-GMAIL_USER = os.environ["GMAIL_ADDRESS"]
-GMAIL_PASS = os.environ["GMAIL_APP_PASSWORD"]
-RECIPIENT = os.environ.get("DIGEST_RECIPIENT") or GMAIL_USER
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "").strip()
+GMAIL_USER = os.environ.get("GMAIL_ADDRESS", "").strip()
+GMAIL_PASS = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+RECIPIENT = (os.environ.get("DIGEST_RECIPIENT") or GMAIL_USER).strip()
 
 BURGUNDY = "#8C234B"
 SLATE_DARK = "#252B33"
@@ -489,37 +491,75 @@ def main():
         referrers=referrers,
     )
 
-    # 7. Compose and send MIME email with inline CID charts
-    msg = MIMEMultipart("related")
+    # 7. Send via Resend (preferred: send-only API key) or Gmail SMTP fallback
     subject_delta = f" ({v_badge.split(' ')[0]})" if v_badge.startswith(("+", "-")) else ""
-    msg["Subject"] = f"Portfolio Weekly: {curr_visits} visits{subject_delta}, {cv_curr} CV downloads · {start_curr.strftime('%b %-d')}–{end_curr.strftime('%b %-d')}"
-    msg["From"] = f"Portfolio Digest <{GMAIL_USER}>"
-    msg["To"] = RECIPIENT
-
-    alt = MIMEMultipart("alternative")
+    subject = f"Portfolio Weekly: {curr_visits} visits{subject_delta}, {cv_curr} CV downloads · {start_curr.strftime('%b %-d')}–{end_curr.strftime('%b %-d')}"
     plain_text = (
         f"Portfolio Weekly Digest ({date_range})\n"
         f"Visits: {curr_visits} | US visits: {us_visits} | CV downloads: {cv_curr} | Unlocked: {unlock_curr}\n"
         f"Dashboard: https://{SITE_CODE}.goatcounter.com/\n"
     )
-    alt.attach(MIMEText(plain_text, "plain", "utf-8"))
-    alt.attach(MIMEText(html_body, "html", "utf-8"))
-    msg.attach(alt)
 
-    img_q = MIMEImage(q_png, _subtype="png")
-    img_q.add_header("Content-ID", "<quarterly_chart>")
-    img_q.add_header("Content-Disposition", "inline", filename="quarterly_chart.png")
-    msg.attach(img_q)
+    if RESEND_API_KEY:
+        attachments = [
+            {
+                "filename": "quarterly_chart.png",
+                "content": base64.b64encode(q_png).decode("ascii"),
+                "content_type": "image/png",
+                "content_id": "quarterly_chart",
+            }
+        ]
+        if p_png is not None:
+            attachments.append(
+                {
+                    "filename": "pages_chart.png",
+                    "content": base64.b64encode(p_png).decode("ascii"),
+                    "content_type": "image/png",
+                    "content_id": "pages_chart",
+                }
+            )
+        resp = requests.post(
+            "https://api.resend.com/emails",
+            headers={
+                "Authorization": f"Bearer {RESEND_API_KEY}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "from": "Portfolio Digest <onboarding@resend.dev>",
+                "to": [RECIPIENT],
+                "subject": subject,
+                "html": html_body,
+                "text": plain_text,
+                "attachments": attachments,
+            },
+            timeout=30,
+        )
+        resp.raise_for_status()
+    else:
+        msg = MIMEMultipart("related")
+        msg["Subject"] = subject
+        msg["From"] = f"Portfolio Digest <{GMAIL_USER}>"
+        msg["To"] = RECIPIENT
 
-    if p_png is not None:
-        img_p = MIMEImage(p_png, _subtype="png")
-        img_p.add_header("Content-ID", "<pages_chart>")
-        img_p.add_header("Content-Disposition", "inline", filename="pages_chart.png")
-        msg.attach(img_p)
+        alt = MIMEMultipart("alternative")
+        alt.attach(MIMEText(plain_text, "plain", "utf-8"))
+        alt.attach(MIMEText(html_body, "html", "utf-8"))
+        msg.attach(alt)
 
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as server:
-        server.login(GMAIL_USER, GMAIL_PASS)
-        server.sendmail(GMAIL_USER, [RECIPIENT], msg.as_string())
+        img_q = MIMEImage(q_png, _subtype="png")
+        img_q.add_header("Content-ID", "<quarterly_chart>")
+        img_q.add_header("Content-Disposition", "inline", filename="quarterly_chart.png")
+        msg.attach(img_q)
+
+        if p_png is not None:
+            img_p = MIMEImage(p_png, _subtype="png")
+            img_p.add_header("Content-ID", "<pages_chart>")
+            img_p.add_header("Content-Disposition", "inline", filename="pages_chart.png")
+            msg.attach(img_p)
+
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as server:
+            server.login(GMAIL_USER, GMAIL_PASS)
+            server.sendmail(GMAIL_USER, [RECIPIENT], msg.as_string())
 
     print("Weekly digest sent successfully.")
 
