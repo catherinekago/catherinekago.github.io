@@ -33,8 +33,28 @@ const Navbar = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    document.title =
+    const title =
       pageTitles[pathname] || "Kathrin Schnizer | HCI & UX Researcher";
+    document.title = title;
+
+    let attempts = 0;
+    const sendHit = () => {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: pathname, title });
+        return true;
+      }
+      return false;
+    };
+
+    if (!sendHit()) {
+      const timer = setInterval(() => {
+        attempts += 1;
+        if (sendHit() || attempts >= 15) {
+          clearInterval(timer);
+        }
+      }, 200);
+      return () => clearInterval(timer);
+    }
   }, [pathname]);
   const styles = {
     // Setting a different color for each route

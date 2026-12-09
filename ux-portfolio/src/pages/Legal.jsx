@@ -65,12 +65,24 @@ const Legal = () => {
             </div>
 
             <div className="legal-block">
-              <h3>2. Self-hosted fonts &amp; no tracking</h3>
+              <h3>2. Self-hosted fonts &amp; privacy-friendly analytics</h3>
               <p>
                 All web fonts used on this website are self-hosted locally; no
                 requests are made to Google Fonts or other external font CDNs.
-                This website does not use cookies, web analytics, or third-party
-                advertising trackers.
+                To measure aggregated page visits (such as which case studies
+                are viewed), this site uses{" "}
+                <a
+                  className="inline-prose-link"
+                  href="https://www.goatcounter.com/help/privacy"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GoatCounter
+                </a>
+                , a cookieless, privacy-friendly analytics service (Art. 6(1)(f)
+                GDPR). GoatCounter does not set cookies, does not store IP
+                addresses or personal identifiers, and does not track visitors
+                across websites.
               </p>
             </div>
 
