@@ -168,7 +168,7 @@ const communityGroups = [
     entries: [
       {
         role: "Conferences",
-        detail: "ACM MuC 2025, ACM MuC 2026, ACM AHs 2027",
+        detail: "ACM CHI 2025, ACM CHI 2026, ACM MuC 2025, ACM MuC 2026, ACM AHs 2027",
       },
       {
         role: "Research Grant",
