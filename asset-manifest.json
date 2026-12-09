@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.40d4259d.css",
-    "main.js": "/static/js/main.ba865ce4.js",
+    "main.js": "/static/js/main.40131741.js",
     "static/js/787.2eb2047b.chunk.js": "/static/js/787.2eb2047b.chunk.js",
     "static/media/ds_discovery_research.png": "/static/media/ds_discovery_research.febaf1b88075df88e102.png",
     "static/media/ds_design_documentation_brainstorming.jpg": "/static/media/ds_design_documentation_brainstorming.2521a1812288107580b5.jpg",
@@ -116,8 +116,8 @@
     "static/media/poppins-latin-ext-700-normal.woff2": "/static/media/poppins-latin-ext-700-normal.51cc1e159ae5f0b8ec5c.woff2",
     "static/media/space-mono-vietnamese-400-normal.woff": "/static/media/space-mono-vietnamese-400-normal.d6f619b1ad461c119ee4.woff",
     "static/media/rocket.svg": "/static/media/rocket.2e82bf0c1c201d61c767cc8fc3441907.svg",
-    "static/media/tools.svg": "/static/media/tools.54be561ff2ecb050f1dbe601ef5f8d65.svg",
     "index.html": "/index.html",
+    "static/media/tools.svg": "/static/media/tools.54be561ff2ecb050f1dbe601ef5f8d65.svg",
     "static/media/duration.svg": "/static/media/duration.ab7566e877ad3d7b95e66d211fe8c086.svg",
     "static/media/locked.svg": "/static/media/locked.0fb53a0c6b5cc78ab7b48e1a804326ff.svg",
     "static/media/evaluation.svg": "/static/media/evaluation.f6d548ea3fe0043d7095344d5f75ba75.svg",
@@ -130,11 +130,11 @@
     "static/media/expand_more.svg": "/static/media/expand_more.4421a1883550c06108240b5ba67ab9e6.svg",
     "static/media/close.svg": "/static/media/close.c76ad28c33323dfe86ec1e4bcf9c5b6c.svg",
     "main.40d4259d.css.map": "/static/css/main.40d4259d.css.map",
-    "main.ba865ce4.js.map": "/static/js/main.ba865ce4.js.map",
+    "main.40131741.js.map": "/static/js/main.40131741.js.map",
     "787.2eb2047b.chunk.js.map": "/static/js/787.2eb2047b.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.40d4259d.css",
-    "static/js/main.ba865ce4.js"
+    "static/js/main.40131741.js"
   ]
 }
