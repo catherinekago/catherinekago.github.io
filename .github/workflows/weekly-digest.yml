@@ -2,8 +2,8 @@ name: Weekly Portfolio Analytics Digest
 
 on:
   schedule:
-    # Every Monday at 07:00 UTC (08:00 CET / 09:00 CEST)
-    - cron: "0 7 * * 1"
+    # Every Monday at (06:45 CET, landing right around 7:00 AM CET).
+    - cron: "45 5 * * 1"
   workflow_dispatch:
 
 jobs:
