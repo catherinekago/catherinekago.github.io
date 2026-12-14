@@ -41,6 +41,13 @@ const Navbar = () => {
     const sendHit = () => {
       if (window.goatcounter && typeof window.goatcounter.count === "function") {
         window.goatcounter.count({ path: pathname, title });
+        if (window.location.search) {
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname + window.location.hash
+          );
+        }
         return true;
       }
       return false;
