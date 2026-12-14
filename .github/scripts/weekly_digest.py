@@ -23,9 +23,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 import numpy as np
 
-SITE_CODE = os.environ.get("GOATCOUNTER_SITE", "catherinekago")
+SITE_CODE = os.environ.get("GOATCOUNTER_SITE", "catherinekago").strip()
 API_BASE = f"https://{SITE_CODE}.goatcounter.com/api/v0"
-API_TOKEN = os.environ["GOATCOUNTER_TOKEN"]
+API_TOKEN = os.environ["GOATCOUNTER_TOKEN"].strip()
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "").strip()
 GMAIL_USER = os.environ.get("GMAIL_ADDRESS", "").strip()
 GMAIL_PASS = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
@@ -52,7 +52,7 @@ PATH_LABELS = {
 }
 
 
-def gc_get(endpoint, params=None):
+def gc_get(endpoint, params=None, allow_404=False):
     headers = {
         "Authorization": f"Bearer {API_TOKEN}",
         "Content-Type": "application/json",
@@ -64,7 +64,11 @@ def gc_get(endpoint, params=None):
             reset = int(resp.headers.get("X-Rate-Limit-Reset", "2"))
             time.sleep(max(reset, 1) + 0.5)
             continue
-        resp.raise_for_status()
+        if resp.status_code == 404 and allow_404:
+            return {}
+        if not resp.ok:
+            print(f"GoatCounter API error on {endpoint}: HTTP {resp.status_code} - {resp.text[:200]}")
+            resp.raise_for_status()
         return resp.json()
     resp.raise_for_status()
 
@@ -74,22 +78,22 @@ def iso_utc(d):
 
 
 def fetch_window_total(start_dt, end_dt):
-    data = gc_get("stats/total", {"start": iso_utc(start_dt), "end": iso_utc(end_dt)})
+    data = gc_get("stats/total", {"start": iso_utc(start_dt), "end": iso_utc(end_dt)}, allow_404=True)
     return int(data.get("total", 0))
 
 
 def fetch_hits(start_dt, end_dt):
-    data = gc_get("stats/hits", {"start": iso_utc(start_dt), "end": iso_utc(end_dt), "limit": 50})
+    data = gc_get("stats/hits", {"start": iso_utc(start_dt), "end": iso_utc(end_dt), "limit": 50}, allow_404=True)
     return data.get("hits", [])
 
 
 def fetch_locations(start_dt, end_dt):
-    data = gc_get("stats/locations", {"start": iso_utc(start_dt), "end": iso_utc(end_dt), "limit": 20})
+    data = gc_get("stats/locations", {"start": iso_utc(start_dt), "end": iso_utc(end_dt), "limit": 20}, allow_404=True)
     return data.get("stats", [])
 
 
 def fetch_referrers(start_dt, end_dt):
-    data = gc_get("stats/toprefs", {"start": iso_utc(start_dt), "end": iso_utc(end_dt), "limit": 10})
+    data = gc_get("stats/toprefs", {"start": iso_utc(start_dt), "end": iso_utc(end_dt), "limit": 10}, allow_404=True)
     return data.get("stats", [])
 
 
